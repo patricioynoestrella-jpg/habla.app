@@ -1,0 +1,5406 @@
+
+
+### AssetBaseDetail
+fragment AssetBaseDetail on Asset {
+    id
+    name
+    copies
+    copiesInCirculation
+    main {
+      url
+    }
+    cover {
+      url
+    }
+    primaryListingsCount
+    secondaryListingsCount
+    isCurated
+    isSoulbound
+    isExternalNft
+  }
+
+
+### AssetDetail
+fragment AssetDetail on Asset {
+  ...AssetBaseDetail
+  collectiblePerPack
+  maxItemsPerCheckout
+  description
+  categories {
+    name
+  }
+  creator {
+    ...UserData
+  }
+  royaltiesRateDecimal
+  primarySalesCount
+  isAssetWithdrawableOnChain
+  drop {
+    id
+    startAt
+    endAt
+    premiumDropConfig {
+      id
+      type
+      startAt
+      endAt
+    }
+    creator {
+      ...UserData
+    }
+  }
+  kind
+  pack {
+    id
+    primaryListingsCount
+  }
+  likes
+  views
+  auctionMaxEndDate
+  remark
+  isOwnerExternal
+  collection {
+    totalSupply
+    enableExternalRarity
+    enableInternalRarity
+    defaultRarityType
+    logo {
+      url
+    }
+    id
+    name
+    verified
+    metrics {
+      items
+      minSaleListingPriceDecimal
+    }
+  }
+  denomId
+  defaultEditionId
+  isLiked
+  externalNftMetadata {
+    chainCollection {
+      name
+      avatar {
+        url
+      }
+    }
+    creator {
+      name
+      avatar {
+        url
+      }
+    }
+    network
+    creatorAddress
+    chainCollectionId
+    tokenId
+    isSuspicious
+  }
+  crossChainCreator {
+    id
+    username
+    displayName
+    avatar {
+      url
+    }
+    verified
+  }
+  isOwnerOnly
+  isOwnerExternal
+  rarityScore
+  defaultRarityRank
+  externalRarityScore
+  externalRarityRank
+  isCrossChainSelfMint
+}
+
+
+### AssetListing
+fragment AssetListing on Listing {
+    id
+    editionId
+    priceDecimal
+    auctionMinPriceDecimal
+    auctionCloseAt
+    mode
+    salePriceDecimalUSD
+    auctionHasBids
+    currency
+    source
+    seller {
+      id
+      uuid
+    }
+  }
+
+
+### AssetStatic
+fragment AssetStatic on AssetStatic {
+  id
+  copies
+  isCurated
+  isSoulbound
+  isExternalNft
+  collectiblePerPack
+  maxItemsPerCheckout
+  categories {
+    name
+  }
+  creator {
+    ...UserData
+  }
+  royaltiesRateDecimal
+  isAssetWithdrawableOnChain
+  drop {
+    id
+    startAt
+    endAt
+    premiumDropConfig {
+      id
+      type
+      startAt
+      endAt
+    }
+    creator {
+      ...UserData
+    }
+  }
+  kind
+  pack {
+    id
+    primaryListingsCount
+  }
+  views
+  auctionMaxEndDate
+  remark
+  collection {
+    totalSupply
+    enableExternalRarity
+    enableInternalRarity
+    defaultRarityType
+    logo {
+      url
+    }
+    id
+    name
+    verified
+    metrics {
+      items
+      minSaleListingPriceDecimal
+    }
+  }
+  denomId
+  externalNftMetadata {
+    chainCollection {
+      name
+      avatar {
+        url
+      }
+    }
+    creator {
+      name
+      avatar {
+        url
+      }
+    }
+    network
+    creatorAddress
+    chainCollectionId
+    tokenId
+    isSuspicious
+  }
+  crossChainCreator {
+    id
+    username
+    displayName
+    avatar {
+      url
+    }
+    verified
+  }
+  isOwnerOnly
+  isOwnerExternal
+  rarityScore
+  externalRarityScore
+  externalRarityRank
+  isCrossChainSelfMint
+}
+
+
+### AuthV2Response
+fragment AuthV2Response on AuthV2 {
+  me {
+    ...MeResponse
+  }
+  token
+}
+
+
+### Cart
+query Cart($checkoutId: ID!) {
+  cart(checkoutId: $checkoutId) {
+    id
+    cartItems {
+      id
+      listing {
+        id
+        mode
+        editionId
+        primary
+        source
+        currency
+        salePriceDecimalUSD
+        seller {
+          uuid
+        }
+      }
+      edition {
+        id
+        index
+        minOfferAmountDecimal
+        chainMintStatus
+        packStatus
+      }
+    }
+  }
+}
+
+
+### Checkout
+query Checkout($id: ID!) {
+  checkout(id: $id) {
+    id
+    amountDecimal
+    taxFeeDecimal
+    currency
+    gateway
+    status
+    asset {
+      isCurated
+      categories {
+        id
+        name
+      }
+      id
+      name
+      copies
+      copiesInCirculation
+      cover {
+        id
+        url
+      }
+      main {
+        url
+        coverUrl
+        width
+      }
+      creator {
+        id
+        displayName
+        username
+      }
+      drop {
+        id
+        endAt
+        queueMode
+      }
+      collectiblePerPack
+      kind
+      isExternalNft
+      externalNftMetadata {
+        network
+        tokenId
+      }
+      collection {
+        id
+        logo {
+          url
+        }
+        name
+        verified
+      }
+      drop {
+        id
+      }
+    }
+    edition {
+      id
+      index
+      minOfferAmountDecimal
+      chainMintStatus
+      packStatus
+    }
+    listing {
+      id
+      mode
+      primary
+      source
+      mode
+      seller {
+        id
+        uuid
+      }
+      salePriceDecimalUSD
+      auctionCloseAt
+      status
+    }
+    cartQuantity
+    listingMode
+    paidAt
+    seller {
+      username
+      isCreator
+      uuid
+      displayName
+    }
+    kind
+    assetCreateRecord {
+      id
+      name
+      copies
+      main {
+        url
+        coverUrl
+        width
+      }
+      collection {
+        name
+        id
+        logo {
+          url
+        }
+      }
+      network
+    }
+    creditCard {
+      cardType
+      lastFourDigits
+    }
+  }
+}
+
+
+### CheckoutAmount
+query CheckoutAmount($id: ID!) {
+  checkout(id: $id) {
+    amountDecimal
+    taxFeeDecimal
+  }
+}
+
+
+### CollectionData
+fragment CollectionData on Collection {
+    id
+    logo {
+      url
+    }
+    name
+    verified
+  }
+
+
+### CollectionStatsData
+fragment CollectionStatsData on Collection {
+    id
+    creator {
+      username
+    }
+    name
+    logo {
+      url
+    }
+    metrics {
+      listedCollectiblesCount
+      owners
+      items
+      editionsCount
+      totalSalesDecimal
+      minSaleListingPriceDecimal
+    }
+    verified
+    stats @include(if: $withStats) {
+      floorPriceDecimal
+      allDayBuyerCount
+      oneDayBuyerCount
+      oneDayFloorPriceDecimal
+      oneDayFloorPriceDecimalChange
+      oneDayVolumeDecimal
+      oneDayVolumeDecimalChange
+      sevenDayBuyerCount
+      sevenDayFloorPriceDecimal
+      sevenDayFloorPriceDecimalChange
+      sevenDayVolumeDecimal
+      sevenDayVolumeDecimalChange
+      thirtyDayBuyerCount
+      thirtyDayFloorPriceDecimal
+      thirtyDayFloorPriceDecimalChange
+      thirtyDayVolumeDecimal
+      thirtyDayVolumeDecimalChange
+    }
+  }
+
+
+### ContinueAuthResponse
+fragment ContinueAuthResponse on ContinueAuth {
+  requiredSteps
+  token
+  unauthorizedMe {
+    ...UnauthorizedMeV2Response
+  }
+}
+
+
+### CreateAndCaptureAccountPayment
+mutation CreateAndCaptureAccountPayment($checkoutId: ID!, $recaptcha: RecaptchaArgs) {
+    createAndCaptureAccountPayment(checkoutId: $checkoutId, recaptcha: $recaptcha) {
+      id
+      status
+    }
+  }
+
+
+### CreateAndGetMediaPresignedUrl
+mutation CreateAndGetMediaPresignedUrl($fileName: String!, $mediaType: CreatorMediaType!, $mimeType: String!, $isSquare: Boolean, $applicationId: String, $sessionUuid: String!) {
+  createAndGetMediaPresignedUrl(
+    fileName: $fileName
+    mediaType: $mediaType
+    mimeType: $mimeType
+    isSquare: $isSquare
+    applicationId: $applicationId
+    sessionUuid: $sessionUuid
+  ) {
+    fields {
+      key
+      value
+    }
+    url
+    uuid
+  }
+}
+
+
+### CreateAsset
+mutation CreateAsset(
+        $categories: [ID!]
+        $attributes: [AttributeArgs!]
+        $copies: Int!
+        $description: String!
+        $mainId: String!
+        $name: String!
+        $collectionId: ID
+        $network: SupportedNetwork!
+      ) {
+        createAsset(
+          categories: $categories
+          copies: $copies
+          description: $description
+          mainId: $mainId
+          name: $name
+          collectionId: $collectionId
+          network: $network
+          attributes: $attributes
+        ) {
+          uuid
+        }
+      }
+
+
+### CreateAttachment
+mutation CreateAttachment($isGenerateCover: Boolean, $upload: Upload!, $nature: String!) {
+    createAttachment(isGenerateCover: $isGenerateCover, upload: $upload, nature: $nature) {
+      id
+      url
+      coverUrl
+    }
+  }
+
+
+### CreateCheckout
+mutation CreateCheckout($listingId: ID, $offerId: ID, $kind: CheckoutKind, $quantity: Int, $queueToken: String) {
+    createCheckout(listingId: $listingId, offerId: $offerId, kind: $kind, quantity: $quantity, queueToken: $queueToken) {
+      id
+    }
+  }
+
+
+### CreateCoverAttachment
+mutation CreateCoverAttachment($mainId: String!, $upload: Upload!, $nature: String!) {
+    createCoverAttachment(mainId: $mainId, upload: $upload, nature: $nature) {
+      id
+      url
+      coverUrl
+    }
+  }
+
+
+### CreateCreatorDropApplication
+mutation CreateCreatorDropApplication($byoc: Boolean = false, $drop: CreateDropArgs!, $network: CreatorDropNetwork!) {
+  createCreatorDropApplication(byoc: $byoc, drop: $drop, network: $network) {
+    id
+  }
+}
+
+
+### CreateCreatorPack
+mutation CreateCreatorPack($applicationId: String!, $collectiblePerPack: Float!, $mainId: String!, $name: String!, $priceDecimal: String!, $primaryPurchaseLimit: Float!, $description: String, $whatsInsideDescription: String) {
+  createCreatorPack(
+    applicationId: $applicationId
+    collectiblePerPack: $collectiblePerPack
+    mainId: $mainId
+    name: $name
+    priceDecimal: $priceDecimal
+    primaryPurchaseLimit: $primaryPurchaseLimit
+    description: $description
+    whatsInsideDescription: $whatsInsideDescription
+  ) {
+    id
+  }
+}
+
+
+### CreateDrop
+mutation CreateDrop($name: String!, $coverId: ID!, $creatorInfo: String!, $description: String!, $startAt: DateTime!, $endAt: DateTime!, $videoId: ID) {
+  createDrop(
+    name: $name
+    coverId: $coverId
+    creatorInfo: $creatorInfo
+    description: $description
+    startAt: $startAt
+    endAt: $endAt
+    videoId: $videoId
+  ) {
+    cover {
+      url
+    }
+    video {
+      url
+    }
+  }
+}
+
+
+### CreateListing
+mutation CreateListing(
+    $editionId: ID!
+    $mode: String
+    $priceDecimal: String
+    $clientOtpCode: String
+    $recaptcha: RecaptchaArgs
+    $expiredAt: DateTime
+  ) {
+    createListing(
+      editionId: $editionId
+      mode: $mode
+      priceDecimal: $priceDecimal
+      clientOtpCode: $clientOtpCode
+      recaptcha: $recaptcha
+      expiredAt: $expiredAt
+    ) {
+      id
+    }
+  }
+
+
+### CreateShoppingCartCheckout
+mutation CreateShoppingCartCheckout(
+    $items: [ShoppingCartCheckoutItem!]
+    $expiryAt: DateTime!
+    $kind: ShoppingCartCheckoutKind
+    $paymentMethod: String!
+  ) {
+    createShoppingCartCheckout(items: $items, expiryAt: $expiryAt, kind: $kind, paymentMethod: $paymentMethod) {
+      id
+    }
+  }
+
+
+### CreatorDropApplication
+query CreatorDropApplication($creatorDropApplicationId: ID!) {
+  creatorDropApplication(id: $creatorDropApplicationId) {
+    id
+    byoc
+    testNetAddress
+    mainNetAddress
+    depositWallet
+    csv {
+      name
+      url
+      mimeType
+    }
+    drop {
+      aboutCreator
+      aboutDrop
+      cover {
+        id
+        url
+      }
+      id
+      name
+      teaser {
+        id
+        url
+      }
+      type
+    }
+    draftCollection {
+      categories
+      cover {
+        id
+        name
+        url
+      }
+      logo {
+        id
+        name
+        url
+      }
+      name
+      description
+      discordUsername
+      twitterUsername
+      instagramUsername
+    }
+    existingCollection {
+      id
+      name
+      logo {
+        url
+        coverUrl
+      }
+      banner {
+        url
+        coverUrl
+      }
+      description
+      categories
+      discordUsername
+      twitterUsername
+      instagramUsername
+    }
+    traits
+    remarks
+    status
+    lastStep
+    network
+    totalEditionCounts
+    totalCollectibleCounts
+  }
+}
+
+
+### CreatorDropApplications
+query CreatorDropApplications($first: Int, $networks: [CreatorDropNetwork!], $skip: Int, $types: [CreatorDropType!]) {
+  creatorDropApplications(
+    first: $first
+    networks: $networks
+    skip: $skip
+    types: $types
+  ) {
+    total
+    data {
+      id
+      byoc
+      lastStep
+      status
+      network
+      updatedAt
+      totalCollectibleCounts
+      drop {
+        id
+        name
+        startAt
+        type
+        updatedAt
+      }
+      draftCollection {
+        id
+        logo {
+          id
+          url
+        }
+        name
+      }
+      existingCollection {
+        banner {
+          url
+          id
+        }
+        logo {
+          url
+          id
+        }
+        metrics {
+          items
+        }
+        id
+        name
+      }
+    }
+  }
+}
+
+
+### DefaultAuctionListing
+fragment DefaultAuctionListing on Asset {
+    defaultAuctionListing {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultAuctionListingWithFilter
+fragment DefaultAuctionListingWithFilter on Asset {
+    defaultAuctionListing(where: $where) {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultListing
+fragment DefaultListing on Asset {
+    defaultListing {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultListingV2
+fragment DefaultListingV2 on Asset {
+    defaultListingV2 {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultListingV2WithFilter
+fragment DefaultListingV2WithFilter on Asset {
+    defaultListingV2(where: $where, listingTypes: $listingTypes, sort: $sort) {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultListingWithFilter
+fragment DefaultListingWithFilter on Asset {
+    defaultListing(where: $where) {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultPrimaryListing
+fragment DefaultPrimaryListing on Asset {
+    primaryListingsCount
+    primarySalesCount
+    defaultPrimaryListing {
+      ...AssetListing
+      primary
+      source
+      externalUser {
+        address
+        username
+        avatar {
+          url
+        }
+      }
+    }
+  }
+
+
+### DefaultPrimaryListingWithFilter
+fragment DefaultPrimaryListingWithFilter on Asset {
+    primaryListingsCount
+    primarySalesCount
+    defaultPrimaryListing(where: $where) {
+      ...AssetListing
+      primary
+      source
+      externalUser {
+        address
+        username
+        avatar {
+          url
+        }
+      }
+    }
+  }
+
+
+### DefaultSaleListing
+fragment DefaultSaleListing on Asset {
+    defaultSaleListing {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultSaleListingWithFilter
+fragment DefaultSaleListingWithFilter on Asset {
+    defaultSaleListing(where: $where) {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultSecondaryAuctionListing
+fragment DefaultSecondaryAuctionListing on Asset {
+    secondaryListingsCount
+    defaultSecondaryAuctionListing {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultSecondaryAuctionListingWithFilter
+fragment DefaultSecondaryAuctionListingWithFilter on Asset {
+    secondaryListingsCount
+    defaultSecondaryAuctionListing(where: $where) {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultSecondaryListingWithFilter
+fragment DefaultSecondaryListingWithFilter on Asset {
+    secondaryListingsCount
+    defaultSecondaryListing(where: $where) {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultSecondarySaleListing
+fragment DefaultSecondarySaleListing on Asset {
+    defaultSecondarySaleListing {
+      ...AssetListing
+    }
+  }
+
+
+### DefaultSecondarySaleListingWithFilter
+fragment DefaultSecondarySaleListingWithFilter on Asset {
+    defaultSecondarySaleListing(where: $where) {
+      ...AssetListing
+    }
+  }
+
+
+### DeleteMedias
+mutation DeleteMedias($type: CreatorMediaType!, $applicationId: String, $deleteAll: Boolean, $uuids: [String!]) {
+  deleteMedias(
+    type: $type
+    applicationId: $applicationId
+    deleteAll: $deleteAll
+    uuids: $uuids
+  )
+}
+
+
+### DiscoverPageTopCollections
+query DiscoverPageTopCollections($cacheId: ID, $first: Int) {
+  public(cacheId: $cacheId) {
+    navTopCollections(first: $first) {
+      id
+      name
+      logo {
+        url
+      }
+      banner {
+        url
+      }
+      metrics {
+        items
+      }
+      verified
+    }
+  }
+}
+
+
+### Drop
+query Drop($id: ID!, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    drop(id: $id) {
+      ...DropDetail
+    }
+  }
+}
+
+
+### DropDetail
+fragment DropDetail on Drop {
+    id
+    name
+    cover {
+      url
+    }
+    creator {
+      uuid
+      id
+      displayName
+      username
+      bio
+      avatar {
+        url
+      }
+      instagramUsername
+      facebookUsername
+      twitterUsername
+      verified
+    }
+    creatorInfo
+    description
+    startAt
+    endAt
+    showCollectible
+    video {
+      url
+    }
+    whatInsideDescription
+    termsAndConditions
+    isPublicReadOnly
+    premiumDropConfig {
+      description
+      endAt
+      id
+      startAt
+      type
+      title
+    }
+    queueMode
+  }
+
+
+### Drops
+query Drops($brandId: ID!, $endAt: DateTimeFilter!, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    drops(brandId: $brandId, endAt: $endAt) {
+      ...DropDetail
+    }
+  }
+}
+
+
+### EditionEvents
+query EditionEvents($editionId: ID!, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    editionEvents(editionId: $editionId) {
+      id
+      createdAt
+      nature
+      network
+      transactionHash
+      chainEventHash
+      edition {
+        id
+      }
+      listing {
+        priceDecimal
+        currency
+        salePriceDecimalUSD
+      }
+      user {
+        ...UserData
+      }
+      toUser {
+        ...UserData
+      }
+      priceUSD
+    }
+  }
+}
+
+
+### EditionPriceQuoteFragment
+fragment EditionPriceQuoteFragment on EditionPriceQuote {
+  createdAt
+  priceUSD
+  validMs
+}
+
+
+### EditionPriceQuoteShoppingCartFragment
+fragment EditionPriceQuoteShoppingCartFragment on EditionPriceQuote {
+    createdAt
+    priceUSD
+    validMs
+    editionId
+    __typename
+  }
+
+  mutation editionPriceQuoteShoppingCart($editionIds: [ID!]!) {
+    editionPriceQuoteShoppingCart(editionIds: $editionIds) {
+      ...EditionPriceQuoteShoppingCartFragment
+      __typename
+    }
+  }
+
+
+### EndedDrops
+query EndedDrops($first: Int, $skip: Int, $cacheId: ID) {
+    public(cacheId: $cacheId) {
+      endedDrops(first: $first, skip: $skip) {
+        id
+        name
+        description
+        cover {
+          url
+        }
+        creator {
+          displayName
+          username
+          avatar {
+            url
+          }
+          verified
+        }
+        startAt
+        endAt
+        isPublicReadOnly
+        premiumDropConfig {
+          endAt
+          id
+          startAt
+          type
+        }
+      }
+    }
+  }
+
+
+### ExternalConnectionSecretKey
+query ExternalConnectionSecretKey {
+  externalConnectionSecretKey {
+    expireAt
+    secretKey
+  }
+}
+
+
+### ExternalConnections
+query ExternalConnections($platformHashedIds: [ID!]) {
+  externalConnections(platformHashedIds: $platformHashedIds) {
+    hashedId
+    serverName
+  }
+}
+
+
+### GenerateExternalConnectionSecretKey
+mutation GenerateExternalConnectionSecretKey {
+  generateExternalConnectionSecretKey {
+    expireAt
+    secretKey
+  }
+}
+
+
+### GetAggregatedAttributeOptions
+query GetAggregatedAttributeOptions($collectionId: ID!, $traitType: String!) {
+  public {
+    aggregatedAttributeOptions(id: $collectionId, traitType: $traitType) {
+      id
+      traitType
+      total
+      value
+    }
+  }
+}
+
+
+### GetAggregatedAttributeSummary
+query GetAggregatedAttributeSummary($collectionId: ID!) {
+  public {
+    __typename
+    aggregatedAttributeSummary(id: $collectionId) {
+      count
+      displayType
+      traitType
+      max
+      min
+    }
+  }
+}
+
+
+### GetAssetDynamicById
+query GetAssetDynamicById($id: ID!, $checkBurned: Boolean, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    assetDynamic(id: $id, checkBurned: $checkBurned) {
+      name
+      description
+      main {
+        url
+      }
+      cover {
+        url
+      }
+      copiesInCirculation
+      primaryListingsCount
+      primarySalesCount
+      secondaryListingsCount
+      defaultEditionId
+      defaultAuctionListing {
+        ...AssetListing
+      }
+      defaultSaleListing {
+        ...AssetListing
+      }
+      defaultSecondaryAuctionListing {
+        ...AssetListing
+      }
+      defaultSecondarySaleListing {
+        ...AssetListing
+      }
+      defaultPrimaryListing {
+        ...AssetListing
+        primary
+        source
+        externalUser {
+          address
+          username
+          avatar {
+            url
+          }
+        }
+      }
+      defaultRarityRank
+    }
+  }
+}
+
+
+### GetAssetMinPrice
+query GetAssetMinPrice($assetId: ID!, $editionId: ID!) {
+  assetMinPrice(assetId: $assetId, editionId: $editionId)
+}
+
+
+### GetAssetNonCacheById
+query GetAssetNonCacheById($id: ID!, $checkBurned: Boolean, $cacheId: ID) {
+        public(cacheId: $cacheId) {
+          assetNonCache(id: $id, checkBurned: $checkBurned) {
+            isLiked
+            likes
+          }
+        }
+      }
+
+
+### GetAssetStaticById
+query GetAssetStaticById($id: ID!, $checkBurned: Boolean, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    assetStatic(id: $id, checkBurned: $checkBurned) {
+      ...AssetStatic
+    }
+  }
+}
+
+
+### GetAssets
+query GetAssets($audience: Audience, $brandId: ID, $categories: [ID!], $collectionId: ID, $creatorId: ID, $ownerId: ID, $first: Int!, $skip: Int!, $cacheId: ID, $hasSecondaryListing: Boolean, $where: AssetsSearch, $sort: [SingleFieldSort!], $isCurated: Boolean, $createdPublicView: Boolean, $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!]) {
+  public(cacheId: $cacheId) {
+    assets(
+      audience: $audience
+      brandId: $brandId
+      categories: $categories
+      collectionId: $collectionId
+      creatorId: $creatorId
+      ownerId: $ownerId
+      first: $first
+      skip: $skip
+      hasSecondaryListing: $hasSecondaryListing
+      where: $where
+      sort: $sort
+      isCurated: $isCurated
+      createdPublicView: $createdPublicView
+      listingTypes: $listingTypes
+      collections: $collections
+      curation: $curation
+    ) {
+      ...AssetBaseDetail
+      drop {
+        id
+      }
+      royaltiesRateDecimal
+      primarySalesCount
+      totalSalesDecimal
+      collection {
+        logo {
+          url
+        }
+        id
+        name
+        verified
+        totalSupply
+        metrics {
+          items
+        }
+        enableInternalRarity
+        enableExternalRarity
+        defaultRarityType
+      }
+      ...DefaultListingV2WithFilter
+      rarityScore
+      defaultRarityRank
+      externalRarityScore
+      externalRarityRank
+      offerableEditionId
+      isOwnerExternal
+      externalNftMetadata {
+        network
+        isSuspicious
+      }
+      latestPurchasedEdition {
+        id
+        priceUSD
+      }
+    }
+  }
+}
+
+
+### GetAssetsInPack
+query GetAssetsInPack($dropId: ID!, $packId: ID!, $cacheId: ID, $first: Int) {
+        public(cacheId: $cacheId) {
+          assets(dropId: $dropId, packId: $packId, first: $first, skip: 0, kinds: [COLLECTIBLE, PACK]) {
+            id
+            name
+            description
+            copies
+            createdAt
+            collection {
+              logo {
+                url
+              }
+              id
+              name
+              verified
+            }
+            cover {
+              url
+            }
+            main {
+              url
+            }
+            kind
+            defaultPrimaryListing {
+              editionId
+              priceDecimal
+              mode
+              auctionHasBids
+              primary
+              salePriceDecimalUSD
+              currency
+            }
+            externalNftMetadata {
+              network
+            }
+            isExternalNft
+            isCurated
+          }
+        }
+      }
+
+
+### GetAssetsTotal
+query GetAssetsTotal(
+    $audience: Audience
+    $brandId: ID
+    $categories: [ID!]
+    $collectionId: ID
+    $creatorId: ID
+    $ownerId: ID
+    $cacheId: ID
+    $hasSecondaryListing: Boolean
+    $where: AssetsSearch
+    $sort: [SingleFieldSort!]
+    $isCurated: Boolean
+    $createdPublicView: Boolean
+  ) {
+    public(cacheId: $cacheId) {
+      assetsTotal(
+        audience: $audience
+        brandId: $brandId
+        categories: $categories
+        collectionId: $collectionId
+        creatorId: $creatorId
+        ownerId: $ownerId
+        hasSecondaryListing: $hasSecondaryListing
+        where: $where
+        sort: $sort
+        isCurated: $isCurated
+        createdPublicView: $createdPublicView
+      )
+    }
+  }
+
+
+### GetAssetsTotal2
+query GetAssetsTotal2($audience: Audience, $brandId: ID, $categories: [ID!], $collectionId: ID, $creatorId: ID, $ownerId: ID, $cacheId: ID, $hasSecondaryListing: Boolean, $where: AssetsSearch, $sort: [SingleFieldSort!], $isCurated: Boolean, $createdPublicView: Boolean, $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!]) {
+  public(cacheId: $cacheId) {
+    assetsTotal(
+      audience: $audience
+      brandId: $brandId
+      categories: $categories
+      collectionId: $collectionId
+      creatorId: $creatorId
+      ownerId: $ownerId
+      hasSecondaryListing: $hasSecondaryListing
+      where: $where
+      sort: $sort
+      isCurated: $isCurated
+      createdPublicView: $createdPublicView
+      listingTypes: $listingTypes
+      collections: $collections
+      curation: $curation
+    )
+  }
+}
+
+
+### GetAttachment
+query GetAttachment($id: ID!) {
+  attachment(id: $id) {
+    id
+    url
+    coverUrl
+    contentModeration {
+      status
+      expiredAt
+    }
+  }
+}
+
+
+### GetBrands
+query GetBrands {
+  public {
+    brands {
+      id
+      username
+      name
+      creator {
+        avatar {
+          url
+        }
+        verified
+      }
+    }
+  }
+}
+
+
+### GetCollection
+query GetCollection($collectionId: ID!) {
+  public {
+    collection(id: $collectionId) {
+      id
+      name
+      description
+      categories
+      banner {
+        url
+      }
+      logo {
+        url
+      }
+      creator {
+        displayName
+        id
+      }
+      metrics {
+        items
+      }
+      totalSupply
+      network
+      verified
+      instagramUsername
+      twitterUsername
+      websiteUrl
+      discordUsername
+      enableInternalRarity
+      enableExternalRarity
+      enableOfficialRarity
+      defaultRarityType
+    }
+  }
+}
+
+
+### GetCollectionAssets
+query GetCollectionAssets($collectionId: ID, $first: Int!, $skip: Int!, $cacheId: ID, $where: AssetsSearch, $sort: [SingleFieldSort!], $listingTypes: [ListingType!]) {
+  public(cacheId: $cacheId) {
+    assets(
+      collectionId: $collectionId
+      first: $first
+      skip: $skip
+      where: $where
+      sort: $sort
+      listingTypes: $listingTypes
+    ) {
+      ...AssetBaseDetail
+      drop {
+        id
+      }
+      royaltiesRateDecimal
+      primarySalesCount
+      totalSalesDecimal
+      ...DefaultListingV2WithFilter
+      rarityScore
+      defaultRarityRank
+      externalRarityScore
+      externalRarityRank
+      offerableEditionId
+      isOwnerExternal
+      externalNftMetadata {
+        network
+        isSuspicious
+      }
+      latestPurchasedEdition {
+        id
+        priceUSD
+      }
+    }
+  }
+}
+
+
+### GetCollectionMetric
+query GetCollectionMetric($collectionId: ID!) {
+  public {
+    collectionMetric(id: $collectionId) {
+      minAuctionListingPriceDecimal
+      minSaleListingPriceDecimal
+      owners
+      totalSalesDecimal
+      statisticSource
+      totalSalesCount
+      totalSupply
+    }
+  }
+}
+
+
+### GetCollections
+query GetCollections(
+        $cacheId: ID
+        $search: String
+        $first: Int
+        $skip: Int
+        $sort: SingleFieldSort
+        $withStats: Boolean!
+        $collectionIds: [ID!]
+        $isSortFieldZeroLast: Boolean!
+        $verifiedOnly: Boolean
+        $verifiedFirst: Boolean
+        $creatorId: ID
+        $assetOwnerId: ID
+        $assetCreatorId: ID
+        $assetLikedById: ID
+        $hideEmpty: Boolean
+      ) {
+        public(cacheId: $cacheId) {
+          collections(
+            search: $search
+            first: $first
+            skip: $skip
+            sort: $sort
+            collectionIds: $collectionIds
+            isSortFieldZeroLast: $isSortFieldZeroLast
+            verifiedOnly: $verifiedOnly
+            verifiedFirst: $verifiedFirst
+            creatorId: $creatorId
+            assetOwnerId: $assetOwnerId
+            assetCreatorId: $assetCreatorId
+            assetLikedById: $assetLikedById
+            hideEmpty: $hideEmpty
+          ) {
+            id
+            name
+            creator {
+              username
+            }
+            logo {
+              url
+            }
+            banner {
+              url
+            }
+            verified
+            metrics {
+              items
+            }
+            stats @include(if: $withStats) {
+              floorPriceDecimal
+              oneDayFloorPriceDecimal
+              oneDayFloorPriceDecimalChange
+              oneDayVolumeDecimal
+              oneDayVolumeDecimalChange
+              sevenDayFloorPriceDecimal
+              sevenDayFloorPriceDecimalChange
+              sevenDayVolumeDecimal
+              sevenDayVolumeDecimalChange
+              thirtyDayFloorPriceDecimal
+              thirtyDayFloorPriceDecimalChange
+              thirtyDayVolumeDecimal
+              thirtyDayVolumeDecimalChange
+            }
+          }
+        }
+      }
+
+
+### GetCollectionsPage
+query GetCollectionsPage(
+    $cacheId: ID
+    $search: String
+    $first: Int
+    $skip: Int
+    $sort: SingleFieldSort
+    $withStats: Boolean!
+    $categories: [ID!]
+    $networks: [SupportedNetwork!]
+    $isSortFieldZeroLast: Boolean!
+    $timeRange: TimeRange
+    $hideEmpty: Boolean
+    $verifiedOnly: Boolean
+  ) {
+    public(cacheId: $cacheId) {
+      collections(
+        search: $search
+        first: $first
+        skip: $skip
+        sort: $sort
+        categories: $categories
+        networks: $networks
+        isSortFieldZeroLast: $isSortFieldZeroLast
+        timeRange: $timeRange
+        hideEmpty: $hideEmpty
+        verifiedOnly: $verifiedOnly
+      ) {
+        ...CollectionStatsData
+      }
+    }
+  }
+
+
+### GetCollectionsPageInfo
+query GetCollectionsPageInfo(
+        $cacheId: ID
+        $search: String
+        $first: Int
+        $skip: Int
+        $sort: SingleFieldSort
+        $categories: [ID!]
+        $networks: [SupportedNetwork!]
+        $hideEmpty: Boolean
+        $verifiedOnly: Boolean
+      ) {
+        public(cacheId: $cacheId) {
+          collectionsPageInfo(
+            search: $search
+            first: $first
+            skip: $skip
+            sort: $sort
+            categories: $categories
+            networks: $networks
+            hideEmpty: $hideEmpty
+            verifiedOnly: $verifiedOnly
+          ) {
+            count
+          }
+        }
+      }
+
+
+### GetCreatorApplicationStatus
+query GetCreatorApplicationStatus {
+  creatorApplicationStatus {
+    status
+    statusUpdatedAt
+  }
+}
+
+
+### GetCreatorCollectibles
+query GetCreatorCollectibles($applicationId: String!, $first: Int, $search: String, $skip: Int) {
+  getCreatorCollectibles(
+    applicationId: $applicationId
+    first: $first
+    search: $search
+    skip: $skip
+  ) {
+    data {
+      collectiblePerPack
+      main {
+        url
+        name
+        id
+        mimeType
+      }
+      cover {
+        id
+        mimeType
+        name
+        url
+      }
+      description
+      id
+      kind
+      name
+      auctionTimeInHours
+      copies
+      description
+      listingMode
+      maxItemsPerCheckout
+      priceDecimal
+      whatsInsideDescription
+    }
+    total
+  }
+}
+
+
+### GetCreatorCoverStats
+query GetCreatorCoverStats($applicationId: ID!) {
+  getCreatorCoverStats(applicationId: $applicationId) {
+    nonSquare
+    mappedNonSquare
+  }
+}
+
+
+### GetCreatorDropApplicationsTotal
+query GetCreatorDropApplicationsTotal {
+  creatorDropApplications {
+    total
+  }
+}
+
+
+### GetCreatorDropEventQuery
+query GetCreatorDropEventQuery($id: ID!) {
+  drop(id: $id) {
+    ...DropDetail
+  }
+}
+
+
+### GetCreatorPack
+query GetCreatorPack($applicationId: ID!) {
+  getCreatorPack(applicationId: $applicationId) {
+    collectiblePerPack
+    copies
+    main {
+      id
+      url
+    }
+    description
+    name
+    primaryPurchaseLimit
+    whatsInsideDescription
+    priceDecimal
+  }
+}
+
+
+### GetCreatorWeeklyCreateStatus
+query GetCreatorWeeklyCreateStatus {
+  creatorWeeklyCreateStatus {
+    hasReachedWeeklyLimit
+  }
+}
+
+
+### GetCroMintFee
+query GetCroMintFee {
+  me {
+    creatorConfig {
+      canMintFree
+      hasMinted
+    }
+    croMintFeeConfig {
+      isEnabled
+      fee
+      defaultFee
+    }
+  }
+}
+
+
+### GetDropAssetsQuery
+query GetDropAssetsQuery($id: ID!, $cacheId: ID, $first: Int, $skip: Int, $sort: [SingleFieldSort!], $kinds: [AssetKind!]!) {
+  public(cacheId: $cacheId) {
+    assets(dropId: $id, first: $first, skip: $skip, sort: $sort, kinds: $kinds) {
+      ...AssetBaseDetail
+      description
+      collectiblePerPack
+      createdAt
+      collection {
+        logo {
+          url
+        }
+        id
+        name
+        verified
+      }
+      kind
+      primarySalesCount
+      externalNftMetadata {
+        network
+      }
+      ...DefaultPrimaryListing
+    }
+  }
+}
+
+
+### GetDrops
+query GetDrops(
+    $cacheId: ID
+    $dropStatuses: [DropStatus!]
+    $endAt: DateTimeFilter
+    $sort: [SingleFieldSort!]
+    $first: Int
+    $skip: Int
+  ) {
+    public(cacheId: $cacheId) {
+      drops(dropStatuses: $dropStatuses, endAt: $endAt, sort: $sort, first: $first, skip: $skip) {
+        id
+        name
+        cover {
+          url
+        }
+        creator {
+          id
+          uuid
+          username
+          displayName
+          avatar {
+            url
+          }
+          verified
+        }
+        creatorInfo
+        description
+        startAt
+        endAt
+        video {
+          url
+        }
+        isPublicReadOnly
+        premiumDropConfig {
+          description
+          endAt
+          id
+          startAt
+          type
+          title
+        }
+      }
+    }
+  }
+
+
+### GetExternalConnectionPlatforms
+query GetExternalConnectionPlatforms {
+  getActiveExternalConnectionPlatforms {
+    hashedId
+    name
+  }
+}
+
+
+### GetFeaturedCollections
+query GetFeaturedCollections {
+  public {
+    featuredCollections {
+      id
+      collection {
+        id
+        name
+        logo {
+          url
+        }
+        banner {
+          url
+        }
+        verified
+        creator {
+          username
+        }
+      }
+      image {
+        url
+      }
+    }
+  }
+}
+
+
+### GetMarketplaceAssets
+query GetMarketplaceAssets($audience: Audience, $brandId: ID, $categories: [ID!], $collectionId: ID, $creatorId: ID, $ownerId: ID, $first: Int!, $skip: Int!, $cacheId: ID, $hasSecondaryListing: Boolean, $where: AssetsSearch, $sort: [SingleFieldSort!], $isCurated: Boolean, $createdPublicView: Boolean, $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!]) {
+  public(cacheId: $cacheId) {
+    assets: marketplaceAssets(
+      audience: $audience
+      brandId: $brandId
+      categories: $categories
+      collectionId: $collectionId
+      creatorId: $creatorId
+      ownerId: $ownerId
+      first: $first
+      skip: $skip
+      hasSecondaryListing: $hasSecondaryListing
+      where: $where
+      sort: $sort
+      isCurated: $isCurated
+      createdPublicView: $createdPublicView
+      listingTypes: $listingTypes
+      collections: $collections
+      curation: $curation
+    ) {
+      ...AssetBaseDetail
+      collection {
+        logo {
+          url
+        }
+        id
+        name
+        verified
+      }
+      drop {
+        id
+      }
+      ...DefaultListingV2WithFilter
+      externalNftMetadata {
+        network
+        isSuspicious
+      }
+      offerableEditionId
+    }
+  }
+}
+
+
+### GetMedia
+query GetMedia($mediaId: ID!) {
+  getMedia(mediaId: $mediaId) {
+    url
+    name
+    createdAt
+    id
+    isSquare
+    mimeType
+    updatedAt
+  }
+}
+
+
+### GetMedias
+query GetMedias($applicationId: String!, $type: CreatorMediaType!, $first: Int, $missingCoverFirst: Boolean, $skip: Int, $search: String) {
+  getMedias(
+    applicationId: $applicationId
+    type: $type
+    first: $first
+    missingCoverFirst: $missingCoverFirst
+    skip: $skip
+    search: $search
+  ) {
+    data {
+      cover {
+        id
+        name
+      }
+      createdAt
+      id
+      updatedAt
+      isSquare
+      url
+      name
+    }
+    total
+  }
+}
+
+
+### GetMediasTotal
+query GetMediasTotal($applicationId: String!, $type: CreatorMediaType!) {
+  getMedias(applicationId: $applicationId, type: $type) {
+    total
+  }
+}
+
+
+### GetMyCollectedAssets
+query GetMyCollectedAssets($first: Int!, $skip: Int!, $where: AssetsSearch, $sort: [SingleFieldSort!], $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!], $categories: [ID!]) {
+  assets(
+    first: $first
+    skip: $skip
+    where: $where
+    sort: $sort
+    listingTypes: $listingTypes
+    collections: $collections
+    curation: $curation
+    categories: $categories
+  ) {
+    id
+    name
+    copies
+    copiesInCirculation
+    main {
+      url
+    }
+    collection {
+      logo {
+        url
+      }
+      id
+      name
+      verified
+    }
+    cover {
+      url
+    }
+    defaultEditionId
+    defaultOwnerEdition(where: $where) {
+      id
+    }
+    defaultOwnerSaleEdition(where: $where) {
+      id
+      listing {
+        id
+        auctionCloseAt
+        auctionHasBids
+        auctionMinPriceDecimal
+        mode
+        priceDecimal
+        salePriceDecimalUSD
+        currency
+      }
+    }
+    defaultOwnerAuctionEdition(where: $where) {
+      id
+      listing {
+        id
+        auctionCloseAt
+        auctionHasBids
+        auctionMinPriceDecimal
+        mode
+        priceDecimal
+        salePriceDecimalUSD
+        currency
+      }
+    }
+    primaryListingsCount
+    secondaryListingsCount
+    isExternalNft
+    isSoulbound
+    isCurated
+    isOwnerOnly
+    externalNftMetadata {
+      network
+      isSuspicious
+    }
+    ownerEditionsTotal
+    ownerEditionsForSale
+  }
+}
+
+
+### GetMyCreations
+query GetMyCreations($first: Int, $skip: Int, $where: AssetsSearch, $sort: [SingleFieldSort!], $collections: [ID!], $curation: [Curation!], $categories: [ID!]) {
+  creations(
+    first: $first
+    skip: $skip
+    where: $where
+    sort: $sort
+    collections: $collections
+    curation: $curation
+    categories: $categories
+  ) {
+    id
+    name
+    description
+    copies
+    copiesInCirculation
+    createdAt
+    collection {
+      logo {
+        url
+      }
+      id
+      name
+      verified
+    }
+    main {
+      url
+    }
+    cover {
+      url
+    }
+    kind
+    defaultEditionId
+    defaultOwnerEdition {
+      id
+    }
+    primaryListingsCount
+    secondaryListingsCount
+    isCurated
+    isSoulbound
+    isExternalNft
+    externalNftMetadata {
+      network
+      isSuspicious
+    }
+  }
+}
+
+
+### GetMyLikedAssets
+query GetMyLikedAssets($first: Int, $skip: Int, $where: AssetsSearch, $sort: [SingleFieldSort!], $collections: [ID!], $curation: [Curation!], $categories: [ID!]) {
+  likedAssets(
+    first: $first
+    skip: $skip
+    where: $where
+    sort: $sort
+    collections: $collections
+    curation: $curation
+    categories: $categories
+  ) {
+    id
+    name
+    description
+    copies
+    copiesInCirculation
+    createdAt
+    collection {
+      logo {
+        url
+      }
+      id
+      name
+      verified
+    }
+    main {
+      url
+    }
+    cover {
+      url
+    }
+    kind
+    defaultEditionId
+    defaultOwnerEdition {
+      id
+    }
+    primaryListingsCount
+    secondaryListingsCount
+    isCurated
+    isExternalNft
+    externalNftMetadata {
+      network
+      isSuspicious
+    }
+  }
+}
+
+
+### GetPack
+query GetPack($editionId: ID!, $ownerId: ID, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    edition(id: $editionId, ownerId: $ownerId) {
+      id
+      asset {
+        collectiblePerPack
+        name
+        cover {
+          url
+        }
+        likes
+        views
+      }
+    }
+  }
+}
+
+
+### GetPendingCoverMedias
+query GetPendingCoverMedias($applicationId: String!, $type: CreatorMediaType!, $first: Int, $missingCoverFirst: Boolean, $search: String, $skip: Int) {
+  getPendingCoverMedias(
+    applicationId: $applicationId
+    type: $type
+    first: $first
+    missingCoverFirst: $missingCoverFirst
+    search: $search
+    skip: $skip
+  ) {
+    total
+  }
+}
+
+
+### GetPlatformFee
+query GetPlatformFee {
+  platformFee {
+    isEnabled
+    minFee
+  }
+}
+
+
+### GetProfileAssets
+query GetProfileAssets($first: Int!, $skip: Int!, $cacheId: ID, $creatorId: ID, $ownerId: ID, $likedById: ID, $categories: [ID!], $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!], $where: AssetsSearch, $sort: [SingleFieldSort!]) {
+  public(cacheId: $cacheId) {
+    profileAssets(
+      first: $first
+      skip: $skip
+      creatorId: $creatorId
+      ownerId: $ownerId
+      likedById: $likedById
+      categories: $categories
+      listingTypes: $listingTypes
+      collections: $collections
+      curation: $curation
+      where: $where
+      sort: $sort
+    ) {
+      ...AssetBaseDetail
+      drop {
+        id
+      }
+      primarySalesCount
+      totalSalesDecimal
+      collection {
+        metrics {
+          items
+        }
+        logo {
+          url
+        }
+        id
+        name
+        verified
+        enableInternalRarity
+        enableExternalRarity
+      }
+      rarityScore
+      rarityRank
+      externalRarityScore
+      externalRarityRank
+      defaultEditionId
+      externalNftMetadata {
+        network
+        isSuspicious
+      }
+      ownerEditionsTotal
+      latestPurchasedEdition {
+        id
+        priceUSD
+      }
+    }
+  }
+}
+
+
+### GetProfileAssetsTotal
+query GetProfileAssetsTotal($cacheId: ID, $userId: ID!) {
+  public(cacheId: $cacheId) {
+    collectedEditionsTotal(ownerId: $userId)
+    profileCreatedAssetsTotal(creatorId: $userId)
+    profileLikedAssetsTotal(likedById: $userId)
+  }
+}
+
+
+### GetProfileCollections
+query GetProfileCollections($cacheId: ID, $search: String, $first: Int, $skip: Int, $sort: SingleFieldSort, $networks: [SupportedNetwork!], $withStats: Boolean!, $collectionIds: [ID!], $isSortFieldZeroLast: Boolean!, $verifiedOnly: Boolean, $verifiedFirst: Boolean, $creatorId: ID, $assetOwnerId: ID, $assetCreatorId: ID, $assetLikedById: ID) {
+  public(cacheId: $cacheId) {
+    profileCollections(
+      search: $search
+      first: $first
+      skip: $skip
+      sort: $sort
+      networks: $networks
+      collectionIds: $collectionIds
+      isSortFieldZeroLast: $isSortFieldZeroLast
+      verifiedOnly: $verifiedOnly
+      verifiedFirst: $verifiedFirst
+      creatorId: $creatorId
+      assetOwnerId: $assetOwnerId
+      assetCreatorId: $assetCreatorId
+      assetLikedById: $assetLikedById
+    ) {
+      id
+      name
+      logo {
+        url
+      }
+      banner {
+        url
+      }
+      verified
+      stats @include(if: $withStats) {
+        floorPriceDecimal
+        oneDayFloorPriceDecimalChange
+        oneDayVolumeDecimal
+        oneDayVolumeDecimalChange
+        sevenDayFloorPriceDecimalChange
+        sevenDayVolumeDecimal
+        sevenDayVolumeDecimalChange
+        thirtyDayFloorPriceDecimalChange
+        thirtyDayVolumeDecimal
+        thirtyDayVolumeDecimalChange
+      }
+    }
+  }
+}
+
+
+### GetTopCollectibles
+query GetTopCollectibles($topCollectiblesFilter: TopCollectiblesFilter!, $topCollectiblesFilterBy: TopCollectiblesFilterBy!, $cacheId: ID, $brandId: ID, $page: Int, $pageSize: Int) {
+  public(cacheId: $cacheId) {
+    topCollectibles(
+      filter: $topCollectiblesFilter
+      filterBy: $topCollectiblesFilterBy
+      brandId: $brandId
+      page: $page
+      pageSize: $pageSize
+    ) {
+      id
+      name
+      copies
+      copiesInCirculation
+      main {
+        url
+      }
+      cover {
+        url
+      }
+      collection {
+        logo {
+          url
+        }
+        id
+        name
+        verified
+      }
+      primaryListingsCount
+      secondaryListingsCount
+      latestPurchasedEdition {
+        id
+        priceUSD
+      }
+      totalSalesDecimal
+      ...DefaultListingV2
+      recentLikes
+      recentViews
+      isCurated
+      isSoulbound
+      defaultEditionId
+      externalNftMetadata {
+        network
+        isSuspicious
+      }
+    }
+  }
+}
+
+
+### GetUnopenedPacks
+query GetUnopenedPacks($first: Int, $skip: Int) {
+  packs(first: $first, skip: $skip) {
+    id
+    asset {
+      collectiblePerPack
+      name
+      cover {
+        url
+      }
+      drop {
+        endAt
+      }
+      likes
+      views
+    }
+  }
+}
+
+
+### GetUserAssetsQuery
+query GetUserAssetsQuery($skipCount: Boolean!, $creatorId: ID, $first: Int!, $skip: Int!, $assetIds: [ID!], $where: AssetsSearch, $sort: [SingleFieldSort!], $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!], $categories: [ID!]) {
+  assets(
+    creatorId: $creatorId
+    first: $first
+    skip: $skip
+    assetIds: $assetIds
+    where: $where
+    sort: $sort
+    listingTypes: $listingTypes
+    collections: $collections
+    curation: $curation
+    categories: $categories
+  ) {
+    id
+    name
+    copies
+    copiesInCirculation
+    main {
+      url
+    }
+    drop {
+      id
+      startAt
+      endAt
+    }
+    collection {
+      logo {
+        url
+      }
+      id
+      name
+      verified
+    }
+    cover {
+      url
+    }
+    defaultEditionId
+    defaultOwnerEdition(where: $where) {
+      id
+      listing {
+        id
+        auctionCloseAt
+        auctionHasBids
+        auctionMinPriceDecimal
+        mode
+        priceDecimal
+        currency
+        salePriceDecimalUSD
+      }
+    }
+    defaultOwnerSaleEdition(where: $where) {
+      id
+      listing {
+        id
+        auctionCloseAt
+        auctionHasBids
+        auctionMinPriceDecimal
+        mode
+        priceDecimal
+        salePriceDecimalUSD
+        currency
+      }
+    }
+    defaultOwnerAuctionEdition(where: $where) {
+      id
+      listing {
+        id
+        auctionCloseAt
+        auctionHasBids
+        auctionMinPriceDecimal
+        mode
+        priceDecimal
+        salePriceDecimalUSD
+        currency
+      }
+    }
+    primaryListingsCount @skip(if: $skipCount)
+    secondaryListingsCount @skip(if: $skipCount)
+    defaultListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      mode
+      auctionHasBids
+      salePriceDecimalUSD
+      currency
+    }
+    defaultAuctionListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      auctionMinPriceDecimal
+      auctionCloseAt
+      mode
+      auctionHasBids
+      currency
+    }
+    defaultSaleListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      mode
+      salePriceDecimalUSD
+      currency
+    }
+    defaultPrimaryListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      mode
+      auctionHasBids
+      primary
+      salePriceDecimalUSD
+      currency
+    }
+    defaultSecondaryListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      mode
+      auctionHasBids
+      currency
+      salePriceDecimalUSD
+    }
+    defaultSecondaryAuctionListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      auctionMinPriceDecimal
+      auctionCloseAt
+      mode
+      auctionHasBids
+      currency
+    }
+    defaultSecondarySaleListing(where: $where) {
+      id
+      editionId
+      priceDecimal
+      mode
+      currency
+      salePriceDecimalUSD
+    }
+    isExternalNft
+    isSoulbound
+    isCurated
+    isOwnerOnly
+    externalNftMetadata {
+      network
+      isSuspicious
+    }
+    ownerEditionsTotal
+    ownerEditionsForSale
+  }
+}
+
+
+### GetUserCreatedCollections
+query GetUserCreatedCollections($search: String, $first: Int, $skip: Int, $networks: [SupportedNetwork!], $sort: SingleFieldSort, $withStats: Boolean!, $collectionIds: [ID!], $isSortFieldZeroLast: Boolean!, $verifiedOnly: Boolean, $verifiedFirst: Boolean, $creatorId: ID, $assetOwnerId: ID, $assetCreatorId: ID, $assetLikedById: ID) {
+  createdCollections(
+    search: $search
+    first: $first
+    skip: $skip
+    sort: $sort
+    networks: $networks
+    collectionIds: $collectionIds
+    isSortFieldZeroLast: $isSortFieldZeroLast
+    verifiedOnly: $verifiedOnly
+    verifiedFirst: $verifiedFirst
+    creatorId: $creatorId
+    assetOwnerId: $assetOwnerId
+    assetCreatorId: $assetCreatorId
+    assetLikedById: $assetLikedById
+  ) {
+    id
+    name
+    logo {
+      url
+    }
+    banner {
+      url
+    }
+    verified
+    stats @include(if: $withStats) {
+      floorPriceDecimal
+      oneDayFloorPriceDecimalChange
+      oneDayVolumeDecimal
+      oneDayVolumeDecimalChange
+      sevenDayFloorPriceDecimalChange
+      sevenDayVolumeDecimal
+      sevenDayVolumeDecimalChange
+      thirtyDayFloorPriceDecimalChange
+      thirtyDayVolumeDecimal
+      thirtyDayVolumeDecimalChange
+    }
+  }
+}
+
+
+### GetUserDrop
+query GetUserDrop {
+        drops {
+          id
+          name
+          cover {
+            url
+          }
+          creator {
+            id
+            username
+            displayName
+            avatar {
+              url
+            }
+            verified
+          }
+          creatorInfo
+          description
+          startAt
+          endAt
+          id
+          name
+          startAt
+          video {
+            url
+          }
+          premiumDropConfig {
+            endAt
+            id
+            startAt
+            type
+          }
+        }
+      }
+
+
+### GetUserDropAfterDate
+query GetUserDropAfterDate($date: DateTime) {
+  drops(startAt: {gte: $date}) {
+    id
+    name
+  }
+}
+
+
+### GetUserOwnedCollections
+query GetUserOwnedCollections($search: String, $first: Int, $skip: Int, $sort: SingleFieldSort, $networks: [SupportedNetwork!], $withStats: Boolean!, $collectionIds: [ID!], $isSortFieldZeroLast: Boolean!, $verifiedOnly: Boolean, $verifiedFirst: Boolean, $creatorId: ID, $assetOwnerId: ID, $assetCreatorId: ID, $assetLikedById: ID) {
+  ownedCollections(
+    search: $search
+    first: $first
+    skip: $skip
+    sort: $sort
+    networks: $networks
+    collectionIds: $collectionIds
+    isSortFieldZeroLast: $isSortFieldZeroLast
+    verifiedOnly: $verifiedOnly
+    verifiedFirst: $verifiedFirst
+    creatorId: $creatorId
+    assetOwnerId: $assetOwnerId
+    assetCreatorId: $assetCreatorId
+    assetLikedById: $assetLikedById
+  ) {
+    id
+    name
+    logo {
+      url
+    }
+    banner {
+      url
+    }
+    verified
+    stats @include(if: $withStats) {
+      floorPriceDecimal
+      oneDayFloorPriceDecimalChange
+      oneDayVolumeDecimal
+      oneDayVolumeDecimalChange
+      sevenDayFloorPriceDecimalChange
+      sevenDayVolumeDecimal
+      sevenDayVolumeDecimalChange
+      thirtyDayFloorPriceDecimalChange
+      thirtyDayVolumeDecimal
+      thirtyDayVolumeDecimalChange
+    }
+  }
+}
+
+
+### GetUserPrivateAssetsTotal
+query GetUserPrivateAssetsTotal {
+  collectedEditionsTotal
+  createdAssetsTotal
+  likedAssetsTotal
+}
+
+
+### GetUserTransfers
+query GetUserTransfers($first: Int, $skip: Int, $nature: [TransferNatureType]) {
+  transfers(first: $first, skip: $skip, nature: $nature) {
+    id
+    chainEventHash
+    address
+    network
+    createdAt
+    nature
+    asset {
+      name
+      copies
+      cover {
+        url
+      }
+      kind
+      copiesInCirculation
+      externalNftMetadata {
+        network
+        isSuspicious
+      }
+      isExternalNft
+    }
+    edition {
+      index
+      chainMintStatus
+    }
+    nftWithdrawal {
+      status
+      withdrawalFee {
+        gasFeeUSD
+      }
+    }
+  }
+  countTransfers(nature: $nature)
+}
+
+
+### IssueWallet
+mutation IssueWallet($network: String!) {
+    issueWallet(network: $network)
+  }
+
+
+### ListingFragment
+fragment ListingFragment on Listing {
+    id
+    price
+    currency
+    primary
+    auctionCloseAt
+    auctionHasBids
+    auctionMinPriceDecimal
+    auctionReservePriceDecimal
+    editionId
+    expiredAt
+    priceDecimal
+    mode
+    isCancellable
+    status
+    source
+    salePriceDecimalUSD
+    externalUser {
+      address
+      username
+      avatar {
+        url
+      }
+    }
+    seller {
+      uuid
+    }
+  }
+
+
+### LiveAndUpcomingDrops
+query LiveAndUpcomingDrops($cacheId: ID, $first: Int) {
+        public(cacheId: $cacheId) {
+          liveAndUpcomingDrops(first: $first) {
+            id
+            name
+            description
+            cover {
+              url
+            }
+            creator {
+              displayName
+              username
+              avatar {
+                url
+              }
+              verified
+            }
+            startAt
+            endAt
+            isPublicReadOnly
+            premiumDropConfig {
+              endAt
+              id
+              startAt
+              type
+            }
+          }
+        }
+      }
+
+
+### MeResponse
+fragment MeResponse on Me {
+    uuid
+    verified
+    id
+    bio
+    displayName
+    instagramUsername
+    facebookUsername
+    twitterUsername
+    countryCode
+    mainAppCountryCode
+    phoneNumber
+    isPhoneNumberVerified
+    mainAppPhoneCountryCode
+    isPriceAlertLimitReached
+    isWatchlistLimitReached
+    username
+    name
+    avatar {
+      url
+    }
+    cover {
+      url
+    }
+    segmentUserId
+    subscribed
+    primaryFee
+    email
+    id
+    confirmedAt
+    displayName
+    connectedCRO
+    disablePayout
+    mainAppStatus
+    creationPayoutBlockExpiredAt
+    creationWithdrawalBlockExpiredAt
+    isCreationPayoutBlocked
+    isCreationWithdrawalBlocked
+    isEmailMismatch
+    croUserUUID
+    weeklyUsedCreditCardBalanceDecimal {
+      drops
+      marketplace
+    }
+    croWalletAddress
+    offerBlockUntil
+    creatorConfig {
+      canCreateAsset
+      defaultRoyaltiesRate
+      maxCategoriesPerAsset
+      maxEditionsPerAsset
+      maxAssetsPerWeek
+      marketplacePrimaryFeeRate
+    }
+    antiPhishingCode
+    clientOtpEnabled
+    addressWhitelistingEnabled
+    newWhitelistAddressLockEnabled
+    securityChangeWithdrawalLocked
+    clientOtpEnabledAt
+    userMFAConfig {
+      requireAcceptingBidOrOffer2FA
+      requireCreatingListing2FA
+    }
+    featureFlags
+    tmxProfileSessionId
+    registrationCompleted
+    utmId
+    purchasedCount
+    canManageDrop
+    gstConfig {
+      multiplier
+    }
+  }
+
+
+### MyPendingAssetCreateRecord
+query MyPendingAssetCreateRecord($assetCreateRecordId: String!) {
+    myPendingAssetCreateRecord(assetCreateRecordId: $assetCreateRecordId) {
+      name
+      uuid
+      description
+      copies
+      categories {
+        id
+      }
+      main {
+        url
+        coverUrl
+        id
+      }
+      attributes {
+        traitType
+        value
+      }
+      network
+      collection {
+        id
+      }
+    }
+  }
+
+
+### NavTopCollections
+query NavTopCollections($cacheId: ID) {
+  public(cacheId: $cacheId) {
+    navTopCollections {
+      id
+      name
+    }
+  }
+}
+
+
+### OpenPack
+mutation OpenPack($editionId: ID!) {
+  openPack(editionId: $editionId) {
+    id
+    index
+    asset {
+      id
+      name
+      copies
+      creator {
+        displayName
+        username
+        uuid
+        avatar {
+          url
+        }
+      }
+      cover {
+        url
+      }
+      main {
+        url
+      }
+      likes
+      views
+    }
+  }
+}
+
+
+### OpenPacks
+mutation OpenPacks($allOwned: Boolean, $checkoutId: ID) {
+  openPacks(allOwned: $allOwned, checkoutId: $checkoutId) {
+    opening
+  }
+}
+
+
+### PlaceBidMutation
+mutation PlaceBidMutation($bidPriceDecimal: String!, $listingId: ID!) {
+    createCheckout(bidPriceDecimal: $bidPriceDecimal, listingId: $listingId) {
+      id
+      bidPriceDecimal
+    }
+  }
+
+
+### PreAuthV2Response
+fragment PreAuthV2Response on PreAuthV2 {
+    lastLoginAt
+    requiredSteps
+    token
+    unauthorizedMe {
+      email
+      name
+      username
+      uuid
+      registrationCompleted
+      clientOtpEnabled
+      segmentUserId
+    }
+  }
+
+
+### PriceAlertData
+fragment PriceAlertData on PriceAlert {
+    asset {
+      collection {
+        ...CollectionData
+      }
+      cover {
+        url
+      }
+      defaultListingV2 {
+        id
+        editionId
+      }
+      defaultEditionId
+      id
+      isCurated
+      name
+    }
+    collection {
+      ...CollectionData
+    }
+    enabled
+    frequency
+    id
+    price
+    target
+    type
+  }
+
+
+### RevokeExternalConnection
+mutation RevokeExternalConnection($hashedId: ID!) {
+  revokeExternalConnection(hashedId: $hashedId)
+}
+
+
+### SubscribeDrops
+mutation SubscribeDrops($dropId: String, $email: String!) {
+    result: subscribeDrops(dropId: $dropId, email: $email)
+  }
+
+
+### UnauthorizedMeV2Response
+fragment UnauthorizedMeV2Response on UnauthorizedMeV2 {
+    email
+    name
+    username
+    uuid
+    registrationCompleted
+    clientOtpEnabled
+    segmentUserId
+  }
+
+
+### UnsubscribeDrops
+mutation UnsubscribeDrops {
+    result: unsubscribeDrops {
+      subscribed
+    }
+  }
+
+
+### UpdateAntiPhishingCode
+mutation UpdateAntiPhishingCode($otpCode: String!, $antiPhishingCode: String) {
+    updateAntiPhishingCode(otpCode: $otpCode, antiPhishingCode: $antiPhishingCode) {
+      id
+      antiPhishingCode
+    }
+  }
+
+
+### UpdateBunchUpload
+mutation UpdateBunchUpload($applicationId: String!, $status: BunchUploadStatus!, $step: BunchUploadStatusForSteps!, $sessionUuid: String!) {
+  updateBunchUpload(
+    applicationId: $applicationId
+    status: $status
+    step: $step
+    sessionUuid: $sessionUuid
+  )
+}
+
+
+### UpdateCreatorCollectibleListing
+mutation UpdateCreatorCollectibleListing($applicationId: String!, $collectibles: [CreateCreatorCollectibleListingArgs!]!) {
+  updateCreatorCollectibleListing(
+    applicationId: $applicationId
+    collectibles: $collectibles
+  ) {
+    id
+  }
+}
+
+
+### UpdateCreatorDropApplication
+mutation UpdateCreatorDropApplication($draftCollection: UpdateCollectionArgs, $existingCollectionId: ID, $dropApplicationId: ID!, $drop: UpdateDropArgs, $lastStep: Int, $mainNetAddress: String, $testNetAddress: String, $network: CreatorDropNetwork, $traits: [String!]) {
+  updateCreatorDropApplication(
+    draftCollection: $draftCollection
+    existingCollectionId: $existingCollectionId
+    dropApplicationId: $dropApplicationId
+    drop: $drop
+    lastStep: $lastStep
+    mainNetAddress: $mainNetAddress
+    testNetAddress: $testNetAddress
+    network: $network
+    traits: $traits
+  ) {
+    id
+    lastStep
+    traits
+  }
+}
+
+
+### UpdateCreatorDropApplicationStatus
+mutation UpdateCreatorDropApplicationStatus($dropApplicationId: ID!, $status: CreatorDropApplicationStatus!, $remarks: String) {
+  updateCreatorDropApplicationStatus(
+    dropApplicationId: $dropApplicationId
+    status: $status
+    remarks: $remarks
+  ) {
+    status
+  }
+}
+
+
+### UpdateCreatorPack
+mutation UpdateCreatorPack($applicationId: String!, $collectiblePerPack: Float, $description: String, $mainId: String, $name: String, $priceDecimal: String, $primaryPurchaseLimit: Float, $whatsInsideDescription: String) {
+  updateCreatorPack(
+    applicationId: $applicationId
+    collectiblePerPack: $collectiblePerPack
+    description: $description
+    mainId: $mainId
+    name: $name
+    priceDecimal: $priceDecimal
+    primaryPurchaseLimit: $primaryPurchaseLimit
+    whatsInsideDescription: $whatsInsideDescription
+  ) {
+    id
+  }
+}
+
+
+### UpdateMediaStatus
+mutation UpdateMediaStatus($status: CreatorMediaStatus!, $uuid: String!, $location: String) {
+  updateMediaStatus(status: $status, uuid: $uuid, location: $location)
+}
+
+
+### UpdateProfile
+mutation UpdateProfile($bio: String, $name: String, $username: String, $displayName: String, $instagramUsername: String, $facebookUsername: String, $twitterUsername: String, $coverId: ID, $avatarId: ID) {
+  updateProfile(
+    bio: $bio
+    name: $name
+    username: $username
+    displayName: $displayName
+    instagramUsername: $instagramUsername
+    facebookUsername: $facebookUsername
+    twitterUsername: $twitterUsername
+    coverId: $coverId
+    avatarId: $avatarId
+  ) {
+    id
+    bio
+    name
+    username
+    displayName
+    instagramUsername
+    facebookUsername
+    twitterUsername
+    avatar {
+      url
+    }
+    cover {
+      url
+    }
+  }
+}
+
+
+### User
+query User($id: ID!, $cacheId: ID) {
+  public(cacheId: $cacheId) {
+    user(id: $id) {
+      uuid
+      verified
+      id
+      username
+      bio
+      displayName
+      instagramUsername
+      facebookUsername
+      twitterUsername
+      isCreator
+      canCreateAsset
+      croWalletAddress
+      avatar {
+        url
+      }
+      cover {
+        url
+      }
+    }
+  }
+}
+
+
+### UserData
+fragment UserData on User {
+  uuid
+  id
+  username
+  displayName
+  isCreator
+  avatar {
+    url
+  }
+  isCreationWithdrawalBlocked
+  creationWithdrawalBlockExpiredAt
+  verified
+}
+
+
+### UserDataBasic
+fragment UserDataBasic on User {
+  uuid
+  id
+  username
+  displayName
+  isCreator
+}
+
+
+### UserMetrics
+query UserMetrics($id: ID!) {
+  userMetrics(id: $id) {
+    likes
+    views
+    created
+    minted
+  }
+}
+
+
+### ValidateEdition
+query ValidateEdition($editionId: ID!, $network: SupportedNetwork, $walletAddress: String, $withdrawalWalletId: ID) {
+  validateEdition(
+    editionId: $editionId
+    network: $network
+    walletAddress: $walletAddress
+    withdrawalWalletId: $withdrawalWalletId
+  ) {
+    id
+  }
+}
+
+
+### WithdrawEdition
+mutation WithdrawEdition($walletAddress: String, $editionId: ID!, $otpCode: String, $clientOtpCode: String, $network: SupportedNetwork, $withdrawalWalletId: ID) {
+  withdrawEdition(
+    walletAddress: $walletAddress
+    network: $network
+    editionId: $editionId
+    otpCode: $otpCode
+    clientOtpCode: $clientOtpCode
+    withdrawalWalletId: $withdrawalWalletId
+  ) {
+    id
+  }
+}
+
+
+### acceptOffer
+mutation acceptOffer($id: ID!, $clientOtpCode: String) {
+  acceptOffer(id: $id, clientOtpCode: $clientOtpCode) {
+    id
+  }
+}
+
+
+### accountBalanceQuery
+query accountBalanceQuery {
+  accountBalance {
+    amountDecimal
+    currency
+  }
+}
+
+
+### accountSummary
+query accountSummary {
+  totalEarned
+  totalPaid
+  latestPayoutRequest {
+    createdAt
+    settledAt
+    nature
+    amountDecimal
+    id
+    order {
+      assetName
+      asset {
+        id
+        copies
+      }
+      buyer {
+        ...UserDataBasic
+      }
+      edition {
+        id
+        index
+        owner {
+          ...UserDataBasic
+        }
+      }
+    }
+    payout {
+      status
+    }
+    checkout {
+      asset {
+        id
+        copies
+        kind
+      }
+      assetName
+      buyer {
+        ...UserDataBasic
+      }
+      edition {
+        id
+        index
+        owner {
+          ...UserDataBasic
+        }
+      }
+    }
+  }
+}
+
+
+### addListings
+mutation addListings($listingIds: [ID!]) {
+    addListings(listingIds: $listingIds) {
+      code
+      message
+    }
+  }
+
+
+### approveEmailSubscription
+mutation approveEmailSubscription($token: String!) {
+    approveEmailSubscription(token: $token)
+  }
+
+
+### assetsLikedByUser
+query assetsLikedByUser($first: Int, $skip: Int, $userUUID: ID!) {
+    assetsLikedByUser(first: $first, skip: $skip, userUUID: $userUUID) {
+      id
+      name
+      copies
+      copiesInCirculation
+      creator {
+        id
+        username
+        displayName
+        avatar {
+          url
+        }
+        verified
+      }
+      main {
+        url
+      }
+      cover {
+        url
+      }
+      isCurated
+      secondaryListingsCount
+      primaryListingsCount
+      likes
+      views
+      isLiked
+      isExternalNft
+      defaultEditionId
+      externalNftMetadata {
+        creatorAddress
+        creator {
+          name
+          avatar {
+            url
+          }
+        }
+        network
+        isSuspicious
+      }
+      crossChainCreator {
+        id
+        username
+        displayName
+        avatar {
+          url
+        }
+        verified
+      }
+    }
+  }
+
+
+### authenticate
+mutation authenticate($email: String!, $password: String!, $recaptcha: RecaptchaArgs!) {
+    authenticate(email: $email, password: $password, recaptcha: $recaptcha) {
+      token
+      me {
+        uuid
+        email
+        clientOtpEnabled
+      }
+    }
+  }
+
+
+### authenticateByEmail
+mutation authenticateByEmail($email: String!, $password: String!, $recaptcha: RecaptchaArgs!, $utm: UtmArgs) {
+  authenticateByEmail(
+    email: $email
+    password: $password
+    recaptcha: $recaptcha
+    utm: $utm
+  ) {
+    ...PreAuthV2Response
+  }
+}
+
+
+### authenticateByQrCode
+mutation authenticateByQrCode($recaptcha: RecaptchaArgs!, $utm: UtmArgs) {
+  authenticateByQrCode(recaptcha: $recaptcha, utm: $utm) {
+    __typename
+    ... on AuthV2 {
+      me {
+        ...MeResponse
+      }
+      token
+    }
+    __typename
+    ... on PreAuthV2 {
+      ...PreAuthV2Response
+    }
+  }
+}
+
+
+### authenticateWithOtp
+mutation authenticateWithOtp($otpCode: String, $clientOtpCode: String) {
+  authenticateWithOtp(otpCode: $otpCode, clientOtpCode: $clientOtpCode) {
+    token
+    me {
+      ...MeResponse
+    }
+    lastLoginAt
+  }
+}
+
+
+### canUserCreateListing
+query canUserCreateListing($canUserCreateListingId: ID!) {
+  canUserCreateListing(id: $canUserCreateListingId)
+}
+
+
+### cancelOffer
+mutation cancelOffer($id: ID!) {
+  cancelOffer(id: $id) {
+    id
+  }
+}
+
+
+### cancelQueue
+query cancelQueue {
+  cancelQueue
+}
+
+
+### captureCROPayment
+mutation captureCROPayment($checkoutId: ID!, $paymentId: ID!) {
+        captureCROPayment(checkoutId: $checkoutId, paymentId: $paymentId) {
+          paymentUrl
+          status
+        }
+      }
+
+
+### captureIXOPayment
+mutation captureIXOPayment($checkoutId: ID!, $paymentId: ID!) {
+        captureIXOPayment(checkoutId: $checkoutId, paymentId: $paymentId) {
+          preauthRedirectUrl
+          status
+          checkout {
+            listingMode
+            listing {
+              source
+            }
+          }
+        }
+      }
+
+
+### changeItem
+mutation changeItem($newListingId: String!, $oldListingId: String!) {
+    changeEdition(newListingId: $newListingId, oldListingId: $oldListingId)
+  }
+
+
+### checkCanOfferAsset
+query checkCanOfferAsset($assetId: ID!, $editionId: ID) {
+    checkCanOfferAsset(assetId: $assetId, editionId: $editionId) {
+      canOffer
+      cannotOfferReasonCode
+      editionId
+      offerId
+    }
+  }
+
+
+### checkoutAssetRecord
+mutation checkoutAssetRecord($assetCreateRecordId: String!, $kind: CheckoutKind!) {
+    createCheckout(assetCreateRecordId: $assetCreateRecordId, kind: $kind) {
+      id
+      asset {
+        id
+      }
+      amountDecimal
+    }
+  }
+
+
+### completeProfile
+mutation completeProfile($name: String!, $username: String!) {
+    completeProfile(name: $name, username: $username) {
+      email
+      name
+      username
+      uuid
+    }
+  }
+
+
+### confirmRegistration
+mutation confirmRegistration($token: String!) {
+        confirmRegistration(token: $token) {
+          username
+        }
+      }
+
+
+### confirmSmsCode
+mutation confirmSmsCode($phoneNumber: String, $smsCode: String!) {
+  confirmSmsCode(phoneNumber: $phoneNumber, smsCode: $smsCode) {
+    success
+  }
+}
+
+
+### connectCRO
+mutation connectCRO($code: String!, $connectedFrom: CRO_CONNECTED_FROM) {
+        connectCRO(code: $code, connectedFrom: $connectedFrom) {
+          id
+        }
+      }
+
+
+### continueAuthentication
+mutation continueAuthentication($clientOtpCode: String, $emailOtpCode: String, $smsOtpCode: String) {
+  continueAuthentication(
+    clientOtpCode: $clientOtpCode
+    emailOtpCode: $emailOtpCode
+    smsOtpCode: $smsOtpCode
+  ) {
+    __typename
+    ... on AuthV2 {
+      me {
+        ...MeResponse
+      }
+      token
+    }
+    __typename
+    ... on ContinueAuth {
+      requiredSteps
+      token
+      unauthorizedMe {
+        email
+        name
+        username
+        uuid
+        registrationCompleted
+      }
+    }
+  }
+}
+
+
+### createApplication
+mutation createApplication($about: String!, $additionalLinks: String, $instagramUsername: String, $name: String!, $portfolio: String!, $twitterUsername: String) {
+  createApplication(
+    about: $about
+    additionalLinks: $additionalLinks
+    instagramUsername: $instagramUsername
+    name: $name
+    portfolio: $portfolio
+    twitterUsername: $twitterUsername
+  ) {
+    success
+  }
+}
+
+
+### createCROPayment
+mutation createCROPayment($checkoutId: ID!, $recaptcha: RecaptchaArgs) {
+    createCROPayment(checkoutId: $checkoutId, recaptcha: $recaptcha) {
+      paymentUrl
+      status
+    }
+  }
+
+
+### createCollection
+mutation createCollection($bannerId: ID!, $categories: [ID!], $description: String, $logoId: ID!, $name: String!) {
+  createCollection(
+    bannerId: $bannerId
+    categories: $categories
+    description: $description
+    logoId: $logoId
+    name: $name
+  ) {
+    id
+    creator {
+      id
+    }
+    name
+    description
+    logo {
+      id
+      url
+    }
+    banner {
+      id
+      url
+    }
+    blocked
+    categories
+  }
+}
+
+
+### createEmailSubscription
+mutation createEmailSubscription($email: String!, $recaptcha: RecaptchaArgs!, $dropId: String) {
+    createEmailSubscription(email: $email, recaptcha: $recaptcha, dropId: $dropId)
+  }
+
+
+### createIXOPayment
+mutation createIXOPayment(
+        $billingAddress: AddressInput
+        $cardFirstSixDigits: String
+        $cardLastFourDigits: String
+        $checkoutId: ID!
+        $cardId: ID
+        $recaptcha: RecaptchaArgs
+      ) {
+        createIXOPayment(
+          billingAddress: $billingAddress
+          cardFirstSixDigits: $cardFirstSixDigits
+          cardLastFourDigits: $cardLastFourDigits
+          checkoutId: $checkoutId
+          cardId: $cardId
+          recaptcha: $recaptcha
+        ) {
+          id
+        }
+      }
+
+
+### createMedia
+mutation createMedia(
+    $applicationId: String
+    $fileName: String!
+    $isSquare: Boolean
+    $mimeType: String!
+    $type: String!
+  ) {
+    createAndGetMediaPresignedUrl(
+      applicationId: $applicationId
+      fileName: $fileName
+      isSquare: $isSquare
+      mimeType: $mimeType
+      type: $type
+    ) {
+      url
+      uuid
+      fields {
+        key
+        value
+      }
+      __typename
+    }
+  }
+
+
+### createOffer
+mutation createOffer($amountDecimal: String!, $editionId: ID!) {
+  createOffer(amountDecimal: $amountDecimal, editionId: $editionId) {
+    id
+  }
+}
+
+
+### createPriceAlert
+mutation createPriceAlert($input: CreatePriceAlertInput!) {
+    createPriceAlert(input: $input) {
+      enabled
+      frequency
+      id
+      price
+      target
+      type
+      asset {
+        id
+      }
+      collection {
+        id
+      }
+    }
+  }
+
+
+### createRegistration
+mutation createRegistration($email: String!, $recaptcha: RecaptchaArgs!, $name: String, $password: String!, $username: String!, $utm: UtmArgs!) {
+  createRegistration(
+    email: $email
+    recaptcha: $recaptcha
+    utm: $utm
+    name: $name
+    password: $password
+    username: $username
+  ) {
+    username
+  }
+}
+
+
+### createReport
+mutation createReport($assetId: ID!, $description: String, $reason: ReasonKind!, $source: String) {
+    createReport(assetId: $assetId, description: $description, reason: $reason, source: $source) {
+      status
+    }
+  }
+
+
+### createWithdrawalFeeCheckout
+mutation createWithdrawalFeeCheckout($address: String, $editionId: ID!, $withdrawalWalletId: ID) {
+    createWithdrawalFeeCheckout(address: $address, editionId: $editionId, withdrawalWalletId: $withdrawalWalletId) {
+      id
+    }
+  }
+
+
+### createWithdrawalWallet
+mutation createWithdrawalWallet($address: String!, $name: String!, $network: SupportedNetwork!, $clientOtpCode: String) {
+  createWithdrawalWallet(
+    address: $address
+    name: $name
+    network: $network
+    clientOtpCode: $clientOtpCode
+  ) {
+    address
+    name
+    network
+    isWalletLocked
+  }
+}
+
+
+### deleteCreditCard
+mutation deleteCreditCard($cardId: ID!) {
+  deleteCreditCard(cardId: $cardId) {
+    uuid
+  }
+}
+
+
+### deleteItems
+mutation deleteItems($listingIds: [ID!]!) {
+    deleteItems(listingIds: $listingIds)
+  }
+
+
+### deletePriceAlert
+mutation deletePriceAlert($input: DeletePriceAlertInput!) {
+    deletePriceAlert(input: $input) {
+      enabled
+      frequency
+      id
+      price
+      target
+      type
+      asset {
+        id
+      }
+      collection {
+        id
+      }
+    }
+  }
+
+
+### deleteWithdrawalWallet
+mutation deleteWithdrawalWallet($hashedId: ID!) {
+  deleteWithdrawalWallet(hashedId: $hashedId) {
+    hashedId
+  }
+}
+
+
+### downloadCsv
+query downloadCsv($applicationId: ID!) {
+  downloadCreatorCsvTemplate(applicationId: $applicationId)
+}
+
+
+### editionPriceQuote
+mutation editionPriceQuote($editionId: ID!) {
+  editionPriceQuote(editionId: $editionId) {
+    ...EditionPriceQuoteFragment
+  }
+}
+
+
+### editionPriceQuoteShoppingCart
+mutation editionPriceQuoteShoppingCart($editionIds: [ID!]!) {
+  editionPriceQuoteShoppingCart(editionIds: $editionIds) {
+    ...EditionPriceQuoteShoppingCartFragment
+    __typename
+  }
+}
+
+
+### enableClientOtp
+mutation enableClientOtp($clientOtpCode: String!, $otpCode: String!) {
+  enableClientOtp(clientOtpCode: $clientOtpCode, otpCode: $otpCode) {
+    success
+  }
+}
+
+
+### floorSweep
+query floorSweep($audience: Audience, $brandId: ID, $categories: [ID!], $collectionId: ID, $creatorId: ID, $ownerId: ID, $first: Int!, $skip: Int!, $hasSecondaryListing: Boolean, $where: AssetsSearch, $sort: [SingleFieldSort!], $isCurated: Boolean, $createdPublicView: Boolean, $listingTypes: [ListingType!], $collections: [ID!], $curation: [Curation!], $budget: Float, $itemAmount: Int) {
+  floorSweep(
+    audience: $audience
+    brandId: $brandId
+    categories: $categories
+    collectionId: $collectionId
+    creatorId: $creatorId
+    ownerId: $ownerId
+    first: $first
+    skip: $skip
+    hasSecondaryListing: $hasSecondaryListing
+    where: $where
+    sort: $sort
+    isCurated: $isCurated
+    createdPublicView: $createdPublicView
+    listingTypes: $listingTypes
+    collections: $collections
+    curation: $curation
+    budget: $budget
+    itemAmount: $itemAmount
+  ) {
+    editionHashedId
+    copies
+    editionIndex
+    salePriceDecimalUSD
+    source
+    id
+    assetHashedId
+    imageUrl
+    assetName
+    status
+  }
+}
+
+
+### getAssetAttributes
+query getAssetAttributes($id: ID!) {
+    assetAttributes(id: $id) {
+      traitType
+      displayType
+      value
+      percentage
+    }
+  }
+
+
+### getAssetDenomId
+query getAssetDenomId($id: ID!) {
+    assetDenomId(id: $id)
+  }
+
+
+### getAuditSecuritySetting
+query getAuditSecuritySetting($first: Int, $skip: Int) {
+  auditSecuritySetting(first: $first, skip: $skip) {
+    id
+    action
+    createdAt
+    ipAddress
+  }
+  countSecuritySetting
+}
+
+
+### getBrand
+query getBrand($id: ID!) {
+  public {
+    brand(id: $id) {
+      id
+      username
+      name
+      cover {
+        url
+      }
+      creator {
+        id
+      }
+      description
+      ctaName
+      ctaUrl
+    }
+  }
+}
+
+
+### getBrandMetrics
+query getBrandMetrics($id: ID!) {
+  brandMetrics(id: $id) {
+    items
+    minAuctionListingPriceDecimal
+    minSaleListingPriceDecimal
+    owners
+    totalSalesDecimal
+  }
+}
+
+
+### getCartCheckoutStatus
+query getCartCheckoutStatus($checkoutId: ID!) {
+  getCartCheckoutStatus(checkoutId: $checkoutId) {
+    cartCheckoutStatus
+  }
+}
+
+
+### getCategories
+query getCategories($first: Int, $skip: Int) {
+  public {
+    categories(first: $first, skip: $skip) {
+      id
+      name
+      unselectable
+    }
+  }
+}
+
+
+### getCollectionBook
+query getCollectionBook($id: ID!) {
+  collectionBook(id: $id) {
+    name
+    displayName
+    description
+    isActive
+    creatorId
+    collectionBookSegment {
+      id
+      name
+      isActive
+      placeholder {
+        url
+      }
+      segmentAssetIds
+    }
+  }
+}
+
+
+### getCollectionEventHistory
+query getCollectionEventHistory($collectionId: ID!, $first: Int!, $after: String, $naturesIn: [String!]) {
+  public {
+    collection(id: $collectionId) {
+      id
+      eventHistory(first: $first, after: $after, naturesIn: $naturesIn) {
+        edges {
+          node {
+            id
+            asset {
+              id
+              copies
+              name
+              cover {
+                url
+              }
+              kind
+              copiesInCirculation
+              isExternalNft
+            }
+            edition {
+              index
+            }
+            user {
+              id
+              uuid
+              username
+              displayName
+            }
+            toUser {
+              id
+              uuid
+              username
+              displayName
+            }
+            listing {
+              externalUser {
+                address
+                username
+                avatar {
+                  url
+                }
+              }
+              currency
+              salePriceDecimalUSD
+            }
+            nature
+            mode
+            amountDecimal
+            createdAt
+          }
+        }
+        pageInfo {
+          endCursor
+          hasNextPage
+        }
+      }
+    }
+  }
+}
+
+
+### getCollectionPriceHistory
+query getCollectionPriceHistory($collectionId: ID!, $startAt: DateTime) {
+  public {
+    collection(id: $collectionId) {
+      priceHistory(startAt: $startAt) {
+        averagePriceDecimal
+        bucket
+        ordersCount
+        volumeDecimal
+        isIncludesExternalSource
+      }
+    }
+  }
+}
+
+
+### getCollectionsByCreator
+query getCollectionsByCreator($creatorId: ID!, $first: Int, $sort: SingleFieldSort, $verifiedOnly: Boolean) {
+  public {
+    collections(
+      creatorId: $creatorId
+      first: $first
+      sort: $sort
+      verifiedOnly: $verifiedOnly
+    ) {
+      id
+      creator {
+        id
+      }
+      name
+      description
+      logo {
+        id
+        url
+      }
+      banner {
+        id
+        url
+      }
+      blocked
+      categories
+      verified
+    }
+  }
+}
+
+
+### getCollectionsWatchlistStatus
+query getCollectionsWatchlistStatus($collectionIds: [ID!]!) {
+    getCollectionsWatchlistStatus(collectionIds: $collectionIds) {
+      collectionId
+      watched
+    }
+  }
+
+
+### getCreditCards
+query getCreditCards {
+  creditCards {
+    firstSixDigits
+    lastFourDigits
+    isExpired
+    isBlocked
+    cardType
+    uuid
+    createdAt
+    isBillingAddressProvided
+  }
+}
+
+
+### getCronosPosCollections
+query getCronosPosCollections($cacheId: ID, $search: String, $first: Int, $skip: Int, $sort: SingleFieldSort, $categories: [ID!], $networks: [SupportedNetwork!], $isSortFieldZeroLast: Boolean!, $timeRange: TimeRange, $hideEmpty: Boolean, $verifiedOnly: Boolean, $verifiedFirst: Boolean) {
+  public(cacheId: $cacheId) {
+    collections(
+      search: $search
+      first: $first
+      skip: $skip
+      sort: $sort
+      categories: $categories
+      networks: $networks
+      isSortFieldZeroLast: $isSortFieldZeroLast
+      timeRange: $timeRange
+      hideEmpty: $hideEmpty
+      verifiedOnly: $verifiedOnly
+      verifiedFirst: $verifiedFirst
+    ) {
+      id
+      name
+      logo {
+        url
+      }
+      banner {
+        url
+      }
+      verified
+      creator {
+        username
+      }
+      __typename
+    }
+    __typename
+  }
+}
+
+
+### getCrossChainMintFeeQuote
+mutation getCrossChainMintFeeQuote($assetCreateRecordId: String!) {
+  crossChainMintFeeQuote(assetCreateRecordId: $assetCreateRecordId) {
+    mintFeeUSD
+    assetCreateRecordId
+    createdAt
+    expiredAt
+    validMs
+  }
+}
+
+
+### getDropStatuses
+query getDropStatuses($ids: [ID!]!, $cacheId: ID) {
+    public(cacheId: $cacheId) {
+      dropStatuses(ids: $ids) {
+        dropId
+        status
+      }
+    }
+  }
+
+
+### getEditionByAssetId
+query getEditionByAssetId($editionId: ID, $assetId: ID, $editionIndex: Int, $cacheId: ID) {
+    public(cacheId: $cacheId) {
+      edition(id: $editionId, assetId: $assetId, editionIndex: $editionIndex) {
+        id
+        assetId
+        index
+        listing {
+          id
+          price
+          currency
+          primary
+          auctionCloseAt
+          auctionHasBids
+          auctionMinPriceDecimal
+          auctionReservePriceDecimal
+          expiredAt
+          priceDecimal
+          mode
+          isCancellable
+          status
+          source
+          salePriceDecimalUSD
+          externalUser {
+            address
+            username
+            avatar {
+              url
+            }
+          }
+          seller {
+            uuid
+          }
+        }
+        primaryListing {
+          id
+          price
+          currency
+          primary
+          auctionCloseAt
+          auctionHasBids
+          auctionMinPriceDecimal
+          expiredAt
+          priceDecimal
+          mode
+          isCancellable
+          status
+          source
+          salePriceDecimalUSD
+          externalUser {
+            address
+            username
+            avatar {
+              url
+            }
+          }
+          seller {
+            uuid
+          }
+        }
+        owner {
+          uuid
+          id
+          username
+          displayName
+          avatar {
+            url
+          }
+          croWalletAddress
+          isCreator
+          verified
+        }
+        ownership {
+          primary
+        }
+        chainMintStatus
+        chainTransferStatus
+        chainWithdrawStatus
+        acceptedOffer {
+          id
+          user {
+            id
+          }
+        }
+        minOfferAmountDecimal
+        mintTime
+      }
+    }
+  }
+
+
+### getEditionsByAssetId
+query getEditionsByAssetId($assetId: ID!, $first: Int, $skip: Int, $ownerId: ID, $primary: Boolean, $hasListing: Boolean, $cacheId: ID, $sort: [SingleFieldSort!], $mode: String, $editionIndex: String, $isDropLast: Boolean, $excludeOwnerId: ID) {
+  public(cacheId: $cacheId) {
+    editions(
+      assetId: $assetId
+      primary: $primary
+      hasListing: $hasListing
+      ownerId: $ownerId
+      first: $first
+      skip: $skip
+      sort: $sort
+      mode: $mode
+      editionIndex: $editionIndex
+      isDropLast: $isDropLast
+      excludeOwnerId: $excludeOwnerId
+    ) {
+      totalCount
+      editions {
+        id
+        index
+        listing {
+          id
+          price
+          currency
+          primary
+          auctionCloseAt
+          auctionMinPriceDecimal
+          auctionHasBids
+          priceDecimal
+          mode
+          salePriceDecimalUSD
+          source
+          seller {
+            uuid
+          }
+        }
+        owner {
+          ...UserData
+        }
+        ownership {
+          primary
+        }
+        acceptedOffer {
+          id
+        }
+        chainMintStatus
+        chainTransferStatus
+        chainWithdrawStatus
+      }
+    }
+  }
+}
+
+
+### getLatestExternalAssetEdition
+query getLatestExternalAssetEdition($assetId: ID!) {
+    getLatestExternalAssetEdition(assetId: $assetId) {
+      editionId
+      assetId
+    }
+  }
+
+
+### getMe
+query getMe {
+  me {
+    ...MeResponse
+  }
+}
+
+
+### getMyMetrics
+query getMyMetrics {
+    myMetrics {
+      likes
+      views
+      created
+      minted
+    }
+  }
+
+
+### getMyWallets
+query getMyWallets {
+    wallets {
+      network
+      address
+      status
+    }
+  }
+
+
+### getNextAvailableEdition
+query getNextAvailableEdition($editionId: ID!, $isNextAvailable: Boolean!, $isDrop: Boolean!) {
+    getNextAvailableEdition(editionId: $editionId, isNextAvailable: $isNextAvailable, isDrop: $isDrop)
+  }
+
+
+### getNextAvailableOpenListingEdition
+query getNextAvailableOpenListingEdition($assetId: ID!) {
+    getNextAvailableOpenListingEdition(assetId: $assetId) {
+      editionId
+      assetId
+    }
+  }
+
+
+### getOffer
+query getOffer($offerId: ID!) {
+  offer(id: $offerId) {
+    id
+    amountDecimal
+    createdAt
+    asset {
+      id
+      blocked
+      name
+      copies
+      cover {
+        url
+      }
+      main {
+        url
+      }
+      kind
+      royaltiesRateDecimal
+      isCurated
+      copiesInCirculation
+      isExternalNft
+    }
+    user {
+      ...UserData
+    }
+    toUser {
+      ...UserData
+    }
+    edition {
+      id
+      index
+    }
+    status
+    minServiceFeeDecimal
+  }
+}
+
+
+### getOfferEvents
+query getOfferEvents($editionId: ID!) {
+  public {
+    offerEvents(editionId: $editionId, first: 100) {
+      id
+      nature
+      createdAt
+      offer {
+        amountDecimal
+      }
+      user {
+        ...UserData
+      }
+    }
+  }
+}
+
+
+### getOffersMade
+query getOffersMade($first: Int, $skip: Int) {
+  offersMade(first: $first, skip: $skip) {
+    id
+    amountDecimal
+    createdAt
+    asset {
+      id
+      name
+      copies
+      categories {
+        name
+      }
+      cover {
+        url
+      }
+      main {
+        url
+      }
+      creator {
+        username
+      }
+      drop {
+        id
+      }
+      collection {
+        id
+        name
+        logo {
+          url
+        }
+      }
+      kind
+      copiesInCirculation
+      isCurated
+      isExternalNft
+      externalNftMetadata {
+        network
+        tokenId
+        isSuspicious
+      }
+    }
+    edition {
+      id
+      index
+      acceptedOffer {
+        id
+      }
+    }
+    user {
+      ...UserData
+    }
+    toUser {
+      ...UserData
+    }
+    status
+  }
+  countOffersMade
+}
+
+
+### getOffersRecieved
+query getOffersRecieved($first: Int, $skip: Int) {
+  offersRecieved(first: $first, skip: $skip) {
+    id
+    amountDecimal
+    createdAt
+    asset {
+      id
+      name
+      copies
+      cover {
+        url
+      }
+      kind
+      copiesInCirculation
+      isExternalNft
+    }
+    edition {
+      id
+      index
+      acceptedOffer {
+        id
+      }
+    }
+    user {
+      ...UserData
+    }
+    toUser {
+      ...UserData
+    }
+    status
+  }
+  countOffersReceived
+}
+
+
+### getPremiumDropPermission
+query getPremiumDropPermission($dropId: ID!) {
+    getPremiumDropPermission(dropId: $dropId) {
+      id
+      token
+    }
+  }
+
+
+### getPriceAlertCounts
+query getPriceAlertCounts {
+    collectionAlerts: priceAlertCount(target: COLLECTION)
+    collectibleAlerts: priceAlertCount(target: COLLECTIBLE)
+  }
+
+
+### getPriceAlerts
+query getPriceAlerts($first: Int, $skip: Int, $target: PriceAlertTarget!) {
+    priceAlerts(first: $first, skip: $skip, target: $target) {
+      ...PriceAlertData
+    }
+    priceAlertCount(target: $target)
+  }
+
+
+### getPublicSharedConfigs
+query getPublicSharedConfigs {
+  public {
+    sharedConfigs {
+      AUCTION_MAX_HOURS
+      CDC_NFT_SALE_LISTING_DEFAULT_EXPIRY_MONTHS
+      ANTI_SNIPING_EXTENSION_MINUTES
+      WEEKLY_CREDIT_CARD_BALANCE_DROPS_LIMIT
+      WEEKLY_CREDIT_CARD_BALANCE_MARKETPLACE_LIMIT_FOR_APP_CONNECTED
+      WEEKLY_CREDIT_CARD_BALANCE_MARKETPLACE_LIMIT_FOR_SMS_VERIFIED
+      WEEKLY_CREDIT_CARD_BALANCE_MARKETPLACE_LIMIT_FOR_RUBY_OR_ABOVE
+      WEEKLY_CREDIT_CARD_BALANCE_MARKETPLACE_LIMIT_FOR_CARD_CRO_STAKED
+      EXACT_THEN_RANDOM_LISTING_ENABLED
+      categories {
+        id
+        name
+      }
+      topCollectiblesFilters
+      topCollectiblesFiltersBy
+      countries {
+        countryCallingCode
+        countryCode
+      }
+      AUCTION_RESTRICTION_BUFFER
+      MAX_AUCTION_CREDIT_CARD_DURATION_DAY
+      supportedNetworks {
+        id
+        name
+      }
+      CONTENT_MODERATION_ENABLED
+      CONTENT_MODERATION_TIMEOUT
+      countryCode
+    }
+  }
+}
+
+
+### getQrCodeLoginStatus
+mutation getQrCodeLoginStatus {
+    qrCodeLoginStatus {
+      status
+    }
+  }
+
+
+### getRemainingAssetCounts
+query getRemainingAssetCounts($dropId: ID!) {
+    getRemainingAssetCounts(id: $dropId) {
+      assetId
+      remaining
+    }
+  }
+
+
+### getSearchPreviewResults
+query getSearchPreviewResults($keyWord: String!) {
+  public {
+    dropDown(keyWord: $keyWord) {
+      collectibles {
+        id
+        cover {
+          url
+        }
+        name
+        externalNftMetadata {
+          network
+          isSuspicious
+        }
+        copies
+        copiesInCirculation
+        defaultEditionId
+        primaryListingsCount
+        secondaryListingsCount
+        kind
+        isCurated
+        defaultListingV2 {
+          editionId
+        }
+      }
+      collections {
+        id
+        logo {
+          url
+        }
+        name
+        verified
+        metrics {
+          items
+        }
+      }
+      users {
+        avatar {
+          url
+        }
+        displayName
+        username
+        verified
+      }
+    }
+  }
+}
+
+
+### getSearchPreviewResultsAssetTotal
+query getSearchPreviewResultsAssetTotal($cacheId: ID, $keyword: String!) {
+  public(cacheId: $cacheId) {
+    searchPreviewResultsAssetTotal(keyword: $keyword)
+  }
+}
+
+
+### getSegmentAssets
+query getSegmentAssets($id: ID!) {
+  segmentAssets(id: $id) {
+    asset {
+      id
+      name
+      defaultEditionId
+      defaultOwnerEdition {
+        id
+      }
+      defaultSecondaryListing {
+        editionId
+      }
+      collection {
+        name
+      }
+    }
+    isOwnedByUser
+    placeholder {
+      url
+    }
+  }
+}
+
+
+### getShoppingCartItemsWithUser
+query getShoppingCartItemsWithUser {
+    ShoppingCartItemModel {
+      id
+      assetHashedId
+      assetName
+      collectionName
+      verified
+      imageUrl
+      editionIndex
+      editionHashedId
+      copies
+      listing {
+        id
+        status
+        salePriceDecimal
+        salePriceDecimalUSD
+        source
+      }
+    }
+  }
+
+
+### getShoppingCartItemsWithoutUser
+query getShoppingCartItemsWithoutUser($editionIds: [ID!]!) {
+    getShoppingCartEditionsById(editionIds: $editionIds) {
+      editionHashedId
+      copies
+      editionIndex
+      listing {
+        salePriceDecimalUSD
+        source
+        seller {
+          uuid
+        }
+      }
+      listingId
+      listingStatus
+      collectionName
+    }
+  }
+
+
+### getUserCardStake
+query getUserCardStake($id: ID!) {
+  getUserCardStake(id: $id) {
+    stakingType
+    planId
+  }
+}
+
+
+### getUserCardTier
+query getUserCardTier($id: ID!) {
+  getUserCardTier(id: $id) {
+    status
+    cardName
+  }
+}
+
+
+### getUserCreatedAssets
+query getUserCreatedAssets($dropId: ID, $kinds: [AssetKind!], $first: Int, $skip: Int, $where: AssetsSearch, $sort: [SingleFieldSort!], $collections: [ID!], $curation: [Curation!], $categories: [ID!]) {
+  creations(
+    first: $first
+    skip: $skip
+    dropId: $dropId
+    kinds: $kinds
+    where: $where
+    sort: $sort
+    collections: $collections
+    curation: $curation
+    categories: $categories
+  ) {
+    id
+    name
+    description
+    copies
+    copiesInCirculation
+    collectiblePerPack
+    createdAt
+    main {
+      url
+    }
+    cover {
+      url
+    }
+    collection {
+      logo {
+        url
+      }
+      id
+      name
+      verified
+    }
+    drop {
+      id
+      endAt
+    }
+    kind
+    defaultEditionId
+    defaultOwnerEdition {
+      id
+    }
+    defaultPrimaryListing {
+      editionId
+      priceDecimal
+      mode
+      auctionHasBids
+      auctionCloseAt
+      primary
+      salePriceDecimalUSD
+      currency
+      seller {
+        id
+        uuid
+      }
+    }
+    primaryListingsCount
+    secondaryListingsCount
+    isCurated
+    isSoulbound
+    isExternalNft
+    externalNftMetadata {
+      network
+      isSuspicious
+    }
+  }
+}
+
+
+### getUserDropEntryToken
+query getUserDropEntryToken($dropId: ID!) {
+    userDropEntryToken(id: $dropId)
+  }
+
+
+### getUserMFAConfig
+query getUserMFAConfig {
+    me {
+      userMFAConfig {
+        requireAcceptingBidOrOffer2FA
+        requireCreatingListing2FA
+      }
+    }
+  }
+
+
+### getUserOrders
+query getUserOrders {
+  orders {
+    amountDecimal
+    asset {
+      id
+      name
+      copies
+      kind
+    }
+    checkout {
+      id
+      orderId
+    }
+    edition {
+      id
+      index
+      owner {
+        id
+        uuid
+        isCreator
+      }
+    }
+    paidAt
+    seller {
+      id
+      uuid
+      displayName
+      username
+      isCreator
+    }
+  }
+}
+
+
+### getUserPriceAlerts
+query getUserPriceAlerts($ids: [ID!]!, $target: PriceAlertTarget!) {
+    getUserPriceAlerts(ids: $ids, target: $target) {
+      id
+      enabled
+      frequency
+      price
+      target
+      type
+      collection {
+        id
+      }
+      asset {
+        id
+      }
+    }
+  }
+
+
+### getWatchlist
+query getWatchlist($withStats: Boolean = true) {
+    me {
+      id
+      watchlist {
+        ...CollectionStatsData
+        network
+        categories
+      }
+    }
+  }
+
+
+### increaseAssetViews
+mutation increaseAssetViews($assetId: ID!) {
+    increaseAssetViews(assetId: $assetId) {
+      id
+      views
+    }
+  }
+
+
+### ipAddress
+query ipAddress {
+    ipAddress {
+      ipAddress
+    }
+  }
+
+
+### isValidateQueueToken
+query isValidateQueueToken($dropId: ID!, $queueToken: String!) {
+    isValidateQueueToken(dropId: $dropId, queueToken: $queueToken)
+  }
+
+
+### logout
+mutation logout {
+    logout
+  }
+
+
+### mintHistory
+query mintHistory($first: Int, $skip: Int) {
+  mintHistory(first: $first, skip: $skip) {
+    id
+    name
+    copies
+    cover {
+      url
+    }
+    createdAt
+    network
+    walletAddress
+    checkoutId
+    gateway
+    mintFee
+  }
+  countMintHistory
+}
+
+
+### paidCheckouts
+query paidCheckouts($first: Int, $skip: Int) {
+  paidCheckouts(first: $first, skip: $skip) {
+    id
+    amountDecimal
+    taxFeeDecimal
+    currency
+    asset {
+      id
+      name
+      copies
+      cover {
+        url
+      }
+      collectiblePerPack
+      kind
+      isExternalNft
+    }
+    edition {
+      id
+      index
+      owner {
+        id
+        uuid
+        isCreator
+      }
+    }
+    listing {
+      id
+      mode
+      primary
+      source
+      externalUser {
+        address
+      }
+    }
+    cartQuantity
+    paidAt
+    seller {
+      username
+      isCreator
+      uuid
+      displayName
+    }
+    gateway
+  }
+  countPaidCheckouts
+}
+
+
+### paidOrders
+query paidOrders($first: Int, $skip: Int) {
+  paidOrders(first: $first, skip: $skip) {
+    amountDecimal
+    currency
+    asset {
+      id
+      name
+      copies
+      cover {
+        url
+      }
+      collectiblePerPack
+      kind
+      isExternalNft
+    }
+    edition {
+      index
+    }
+    listing {
+      id
+      mode
+      primary
+      source
+      externalUser {
+        address
+      }
+    }
+    paidAt
+    seller {
+      username
+      isCreator
+      uuid
+      displayName
+    }
+    checkout {
+      id
+      gateway
+      cartQuantity
+      kind
+    }
+  }
+  countPaidOrders
+}
+
+
+### preauthIXOPayment
+mutation preauthIXOPayment(
+        $checkoutId: ID!
+        $paymentId: ID!
+        $transactionToken: String
+        $withRegister: Boolean = false
+      ) {
+        preauthIXOPayment(
+          checkoutId: $checkoutId
+          paymentId: $paymentId
+          transactionToken: $transactionToken
+          withRegister: $withRegister
+        ) {
+          preauthRedirectUrl
+          preauthReturnType
+          status
+        }
+      }
+
+
+### prepareClientOtp
+mutation prepareClientOtp {
+  prepareClientOtp {
+    secret
+    uri
+  }
+}
+
+
+### prepareEmailOtp
+mutation prepareEmailOtp {
+  prepareOtp {
+    success
+  }
+}
+
+
+### prepareResetPasswordEmailOtp
+mutation prepareResetPasswordEmailOtp($token: String!) {
+  prepareResetPasswordEmailOtp(token: $token) {
+    success
+  }
+}
+
+
+### refreshAssetMetadata
+mutation refreshAssetMetadata($assetId: ID!) {
+    refreshAssetMetadata(assetId: $assetId) {
+      result {
+        attributes
+        coverImage
+        description
+        mainImage
+        name
+        error
+      }
+      success
+    }
+  }
+
+
+### refreshCrossChainMintFeeQuote
+mutation refreshCrossChainMintFeeQuote($assetCreateRecordId: String!) {
+  refreshCrossChainMintFeeQuote(assetCreateRecordId: $assetCreateRecordId) {
+    mintFeeUSD
+    assetCreateRecordId
+    createdAt
+    expiredAt
+    validMs
+  }
+}
+
+
+### refreshEditionPriceQuote
+mutation refreshEditionPriceQuote($editionId: ID!) {
+  refreshEditionPriceQuote(editionId: $editionId) {
+    ...EditionPriceQuoteFragment
+  }
+}
+
+
+### refreshEditionPriceQuoteShoppingCart
+mutation refreshEditionPriceQuoteShoppingCart($editionIds: [ID!]!) {
+  editionPriceQuoteShoppingCart(editionIds: $editionIds) {
+    ...EditionPriceQuoteShoppingCartFragment
+    __typename
+  }
+}
+
+
+### refreshToken
+mutation refreshToken {
+  refreshToken {
+    token
+    me {
+      ...MeResponse
+    }
+  }
+}
+
+
+### refreshWithdrawFeeQuote
+mutation refreshWithdrawFeeQuote($editionId: ID!, $network: SupportedNetwork!) {
+    refreshWithdrawFeeQuote(editionId: $editionId, network: $network) {
+      createdAt
+      validMs
+      gasFeeUSD
+      gasFee
+      editionId
+      expiredAt
+    }
+  }
+
+
+### rejectOffer
+mutation rejectOffer($id: ID!) {
+  rejectOffer(id: $id) {
+    id
+  }
+}
+
+
+### requestQrCodeLogin
+mutation requestQrCodeLogin($ott: String!) {
+    requestQrCodeLogin(ott: $ott) {
+      encodedQr
+      sessionId
+      status
+    }
+  }
+
+
+### requestResetPassword
+mutation requestResetPassword($email: String!, $recaptcha: RecaptchaArgs!) {
+  requestResetPassword(email: $email, recaptcha: $recaptcha)
+}
+
+
+### requestResetPasswordV2
+mutation requestResetPasswordV2($email: String!, $recaptcha: RecaptchaArgs!) {
+  requestResetPasswordV2(email: $email, recaptcha: $recaptcha) {
+    status
+    token
+  }
+}
+
+
+### resendConfirmation
+mutation resendConfirmation($email: String!, $recaptcha: RecaptchaArgs!) {
+        resendConfirmation(email: $email, recaptcha: $recaptcha)
+      }
+
+
+### resetPassword
+mutation resetPassword($password: String!, $token: String!, $otpCode: String, $clientOtpCode: String) {
+  resetPassword(
+    password: $password
+    token: $token
+    otpCode: $otpCode
+    clientOtpCode: $clientOtpCode
+  )
+}
+
+
+### resetPasswordConfirmTwoFA
+mutation resetPasswordConfirmTwoFA($clientOtpCode: String!) {
+  resetPasswordConfirmTwoFA(clientOtpCode: $clientOtpCode) {
+    status
+    token
+  }
+}
+
+
+### resetPasswordStatus
+query resetPasswordStatus($token: String!) {
+  resetPasswordStatus(token: $token) {
+    status
+    token
+  }
+}
+
+
+### resetPasswordV2
+mutation resetPasswordV2($newPassword: String!) {
+  resetPasswordV2(newPassword: $newPassword) {
+    status
+    token
+  }
+}
+
+
+### sendSmsCode
+mutation sendSmsCode($phoneNumber: String, $recaptcha: RecaptchaArgs!) {
+  sendSmsCode(phoneNumber: $phoneNumber, recaptcha: $recaptcha) {
+    maskedRecipientPhoneNumber
+  }
+}
+
+
+### sendTrackingData
+mutation sendTrackingData($userUuid: String!) {
+  sendTrackingData(userUuid: $userUuid) {
+    id
+  }
+}
+
+
+### shoppingCartCheckout
+query shoppingCartCheckout($id: ID!) {
+    shoppingCartCheckout(id: $id) {
+      uuid
+      shoppingCartCheckoutKind
+      creditCard {
+        lastFourDigits
+        cardType
+      }
+      amountDecimal
+      taxFeeDecimal
+      paidAt
+      assets {
+        hashedId
+        asset {
+          id
+          name
+          kind
+          copies
+          isExternalNft
+          collection {
+            id
+            name
+            verified
+            logo {
+              url
+            }
+          }
+          cover {
+            id
+            url
+          }
+          main {
+            url
+            coverUrl
+            width
+          }
+          creator {
+            displayName
+            username
+          }
+        }
+        edition {
+          id
+          index
+          minOfferAmountDecimal
+          chainMintStatus
+        }
+        editionIndex
+        editionHashedId
+        price
+        copies
+      }
+    }
+  }
+
+
+### toggleAssetLike
+mutation toggleAssetLike($assetId: ID!, $isLike: Boolean!) {
+    toggleAssetLike(assetId: $assetId, isLike: $isLike) {
+      id
+    }
+  }
+
+
+### updateAddressWhitelisting
+mutation updateAddressWhitelisting($addressWhitelistingEnabled: Boolean!, $otpCode: String, $clientOtpCode: String) {
+  updateAddressWhitelisting(
+    addressWhitelistingEnabled: $addressWhitelistingEnabled
+    otpCode: $otpCode
+    clientOtpCode: $clientOtpCode
+  )
+}
+
+
+### updateCollection
+mutation updateCollection($bannerId: ID, $categories: [ID!], $description: String, $id: ID!, $logoId: ID, $name: String) {
+  updateCollection(
+    bannerId: $bannerId
+    categories: $categories
+    description: $description
+    id: $id
+    logoId: $logoId
+    name: $name
+  ) {
+    id
+    creator {
+      id
+    }
+    name
+    description
+    logo {
+      id
+      url
+    }
+    banner {
+      id
+      url
+    }
+    blocked
+    categories
+  }
+}
+
+
+### updateCreditCard
+mutation updateCreditCard($id: ID!, $input: CreditCardUpdateInput!) {
+  updateCreditCard(id: $id, input: $input) {
+    uuid
+  }
+}
+
+
+### updateMedia
+mutation updateMedia($uuid: String!, $status: String!) {
+    updateMediaStatus(uuid: $uuid, status: $status)
+  }
+
+
+### updateMinimumOfferAmount
+mutation updateMinimumOfferAmount($editionId: ID!, $minOfferAmountDecimal: String) {
+    updateMinimumOfferAmount(editionId: $editionId, minOfferAmountDecimal: $minOfferAmountDecimal) {
+      id
+      minOfferAmountDecimal
+    }
+  }
+
+
+### updateNewWithdrawalAddressLock
+mutation updateNewWithdrawalAddressLock($newWhitelistAddressLockEnabled: Boolean!, $otpCode: String, $clientOtpCode: String) {
+  updateNewWithdrawalAddressLock(
+    newWhitelistAddressLockEnabled: $newWhitelistAddressLockEnabled
+    otpCode: $otpCode
+    clientOtpCode: $clientOtpCode
+  )
+}
+
+
+### updatePriceAlert
+mutation updatePriceAlert($input: UpdatePriceAlertInput!) {
+    updatePriceAlert(input: $input) {
+      enabled
+      frequency
+      id
+      price
+      target
+      type
+      asset {
+        id
+      }
+      collection {
+        id
+      }
+    }
+  }
+
+
+### updateUserMFAConfig
+mutation updateUserMFAConfig(
+    $clientOtpCode: String
+    $otpCode: String
+    $requireAcceptingBidOrOffer2FA: Boolean
+    $requireCreatingListing2FA: Boolean
+  ) {
+    updateUserMFAConfig(
+      clientOtpCode: $clientOtpCode
+      otpCode: $otpCode
+      requireAcceptingBidOrOffer2FA: $requireAcceptingBidOrOffer2FA
+      requireCreatingListing2FA: $requireCreatingListing2FA
+    ) {
+      requireAcceptingBidOrOffer2FA
+      requireCreatingListing2FA
+    }
+  }
+
+
+### updateWatchlist
+mutation updateWatchlist($input: UpdateWatchlistInput!) {
+  updateWatchlist(input: $input)
+}
+
+
+### uploadCsvValidation
+mutation uploadCsvValidation($upload: Upload!, $applicationId: String) {
+  uploadAndValidateCreatorCsv(upload: $upload, applicationId: $applicationId) {
+    processedRow
+    errors {
+      errorKey
+      field
+      row
+    }
+    success
+  }
+}
+
+
+### validateCreateWithdrawalWallet
+query validateCreateWithdrawalWallet($address: String!, $name: String!, $network: SupportedNetwork!) {
+  validateCreateWithdrawalWallet(
+    address: $address
+    name: $name
+    network: $network
+  )
+}
+
+
+### withdrawFeeQuote
+mutation withdrawFeeQuote($editionId: ID!, $network: SupportedNetwork!, $otpCode: String!, $clientOtpCode: String) {
+    withdrawFeeQuote(editionId: $editionId, network: $network, otpCode: $otpCode, clientOtpCode: $clientOtpCode) {
+      createdAt
+      validMs
+      gasFeeUSD
+      gasFee
+      editionId
+      expiredAt
+    }
+  }
+
+
+### withdrawalWallets
+query withdrawalWallets($network: SupportedNetwork!) {
+  withdrawalWallets(network: $network) {
+    hashedId
+    address
+    name
+    network
+    isWalletLocked
+  }
+}

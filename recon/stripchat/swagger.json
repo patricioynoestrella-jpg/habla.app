@@ -1,0 +1,1849 @@
+openapi: 3.0.1
+info:
+  title: Stripchat Studio Statistics API
+  version: '@dev'
+  description: |
+    Public API for Stripchat studios to retrieve model lists, streaming sessions,
+    earnings breakdowns, transaction history, top tippers, and peak earning periods.
+
+    **Authentication**
+
+    Every endpoint requires the `API-Key` header. You can copy your key from
+    <a href="https://stripchat.com/studio/api" target="_blank">Studio → API</a>.
+
+    **Date and time**
+
+    Pass all timestamps in UTC using the `YYYY-MM-DDTHH:mm:ssZ` format
+    (for example, `2024-07-01T00:00:00Z`).
+servers:
+  - url: https://stripchat.com
+    description: prod
+security:
+  - apiKey: []
+tags:
+  - name: Models
+    description: Studio models list and profile aggregates
+  - name: Sessions
+    description: Streaming sessions of studio models
+  - name: Transactions
+    description: Raw transaction history for studio models
+  - name: Earnings
+    description: Aggregated earnings by model, hour, or paying user
+  - name: Tippers
+    description: Model–tipper pairs and tipper earnings
+  - name: Peak Periods
+    description: Top hourly peak earning windows per UTC day
+  - name: (DEPRECATED) Studio API
+    description: Legacy v2 studio model payments endpoint
+paths:
+  /api/stats/v2/studios/username/{studioUsername}/models/username/{modelUsername}:
+    get:
+      tags:
+        - (DEPRECATED) Studio API
+      summary: Get Studio Model Payments
+      description: |
+        <b>Deprecated.</b> Legacy endpoint that returns aggregated payments for a single
+        model of the studio for a payment or session period.<br/><br/>
+        Prefer the v1 Studio Statistics endpoints (Earnings, Transactions, Tippers, etc.)
+        for new integrations.
+      operationId: getStatsStudioUsernameModelUsername
+      x-owner: monolith/external
+      deprecated: true
+      parameters:
+        - name: API-Key
+          in: header
+          description: API key unique to your studio (copy it from <a href='https://stripchat.com/studio/api' target='_blank'>here</a>)
+          required: true
+          schema:
+            type: string
+            example: yoursecretstring
+        - name: studioUsername
+          in: path
+          description: Name of your studio
+          required: true
+          schema:
+            type: string
+            example: Studiostar
+        - name: modelUsername
+          in: path
+          description: Name of model whose stats you need
+          required: true
+          schema:
+            type: string
+            example: ProudRain
+        - name: periodType
+          in: query
+          description: 'Period of time you want to see stats for:<br/> - <b>currentPayment</b> — from the latest payout until the present moment<br/> - <b>lastPayment</b> — previous payment period<br/> - <b>currentSession</b> — since the start of the model’s latest or current show<br/><br/>NOTE: if you don’t indicate a period, it will show results for <b>currentPayment</b> — from the latest payout until the present moment.'
+          required: false
+          schema:
+            type: string
+            enum:
+              - currentPayment
+              - lastPayment
+              - currentSession
+            example: currentPayment
+        - name: periodStart
+          in: query
+          description: 'Start of period. Date and time in format: YYYY-MM-DD HH:MM:SS'
+          required: false
+          schema:
+            type: string
+            example: '2021-10-15 00:00:00'
+        - name: periodEnd
+          in: query
+          description: 'End of period. Date and time in format: YYYY-MM-DD HH:MM:SS'
+          required: false
+          schema:
+            type: string
+            example: '2021-10-15 23:59:59'
+      responses:
+        '200':
+          description: 'In the example above, you have the type of earnings and the amount of tokens received for the indicated type of earnings.<br/> So, <b>tip: 2550</b> at the very start means that the model received 2,550 tk over the indicated period (October 16-17, 2021).'
+          content:
+            application/json:
+              schema:
+                properties:
+                  tips:
+                    description: tips from users
+                    type: integer
+                    format: int32
+                    example: 1
+                  publicChatTips:
+                    description: tips from users in the public chat
+                    type: integer
+                    format: int32
+                    example: 1
+                  privateChatTips:
+                    description: tips from users in the private chat
+                    type: integer
+                    format: int32
+                    example: 1
+                  offlineTips:
+                    description: when users tip while the model is offline
+                    type: integer
+                    format: int32
+                    example: 1
+                  unlockChat:
+                    description: when users pay to be able to message the model
+                    type: integer
+                    format: int32
+                    example: 1
+                  albumSales:
+                    description: for selling albums
+                    type: integer
+                    format: int32
+                    example: 1
+                  videoSales:
+                    description: when users pay to unlock paid videos
+                    type: integer
+                    format: int32
+                    example: 1
+                  privateShows:
+                    description: for Private shows
+                    type: integer
+                    format: int32
+                    example: 1
+                  spyOnPrivates:
+                    description: when users spy on Private shows
+                    type: integer
+                    format: int32
+                    example: 1
+                  exclusivePrivates:
+                    description: Exclusive Private shows (p2p)
+                    type: integer
+                    format: int32
+                    example: 1
+                  contestWin:
+                    description: for winning tokens in a contest
+                    type: integer
+                    format: int32
+                    example: 1
+                  exclusivePrivateNoVideo:
+                    description: Cam2Voice / VR exclusive private without user video (vrCam2Voice)
+                    type: integer
+                    format: int32
+                    example: 1
+                  userTipsVR:
+                    description: tips from users in VR
+                    type: integer
+                    format: int32
+                    example: 1
+                  privateChatTipsVR:
+                    description: tips from users in the private chat in VR
+                    type: integer
+                    format: int32
+                    example: 1
+                  anonymousTips:
+                    description: tips from users sent anonymously
+                    type: integer
+                    format: int32
+                    example: 1
+                  anonymousTipsVR:
+                    description: tips from users sent anonymously in VR
+                    type: integer
+                    format: int32
+                    example: 1
+                  fanClubSoldiers:
+                    description: when users pay for Fan Club Soldier subscription
+                    type: integer
+                    format: int32
+                    example: 1
+                  fanClubLords:
+                    description: when users pay for Fan Club Lord subscription
+                    type: integer
+                    format: int32
+                    example: 1
+                  fanClubPrinces:
+                    description: when users pay for Fan Club Prince subscription
+                    type: integer
+                    format: int32
+                    example: 1
+                  groupShows:
+                    description: for group shows
+                    type: integer
+                    format: int32
+                    example: 1
+                  ticketShow:
+                    description: for ticket shows
+                    type: integer
+                    format: int32
+                    example: 1
+                  publicTipsVR:
+                    description: tips from users in the public chat in VR
+                    type: integer
+                    format: int32
+                    example: 1
+                  spyOnPrivatesVR:
+                    description: when users spy on Private shows in VR
+                    type: integer
+                    format: int32
+                    example: 1
+                  publicShowRecordings:
+                    description: for recordings of public shows
+                    type: integer
+                    format: int32
+                    example: 1
+                  photoSalesPM:
+                    description: for selling individual photos
+                    type: integer
+                    format: int32
+                    example: 1
+                  massMessages:
+                    description: for mass messages with different types of content
+                    type: integer
+                    format: int32
+                    example: 1
+                  modelsReferralProgram:
+                    description: for when a model invites another model
+                    type: integer
+                    format: int32
+                    example: 1
+                  usersReferralProgram:
+                    description: for when a model invites users
+                    type: integer
+                    format: int32
+                    example: 1
+                  refunds:
+                    description: tokens returned to a user
+                    type: integer
+                    format: int32
+                    example: -100
+                  otherIncome:
+                    description: Other payments
+                    type: integer
+                    format: int32
+                    example: 1
+                  totalEarnings:
+                    description: Total payments in tokens
+                    type: integer
+                    format: int32
+                    example: 1
+                  periodStart:
+                    description: Start of period
+                    type: integer
+                    format: int32
+                    example: 1
+                  periodEnd:
+                    description: End of period
+                    type: integer
+                    format: int32
+                    example: 1
+                type: object
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          description: Access denied
+          content:
+            application/json:
+              schema:
+                properties:
+                  error:
+                    description: Access denied
+                    type: string
+                    example: Access denied
+                type: object
+        '404':
+          description: Studio or model not found
+          content:
+            application/json:
+              schema:
+                properties:
+                  error:
+                    oneOf:
+                      - description: Studio not found
+                        type: string
+                        example: Studio not found
+                      - description: Model not found
+                        type: string
+                        example: Not found
+                type: object
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/model-stats/v1/studios/username/{studioUsername}/models:
+    get:
+      tags:
+        - Models
+      summary: Get Studio Models List
+      description: |
+        Returns a paginated list of the models that belong to the studio, including profile
+        and aggregate fields (favorites, trends, token balance, country, language, gender,
+        StripScore, and last activity).<br/><br/>
+        Use the <code>usernames</code> parameter to filter to specific models.
+        Pagination: default limit <b>20</b>, maximum <b>100</b>.
+      operationId: getStatsModelStatsV1StudiosUsernameStudioUsernameModels
+      x-owner: monolith/studio-statistics
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            Paginated list of studio models. Each item includes the username and optional
+            profile/statistics fields.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - username
+                      properties:
+                        username:
+                          type: string
+                          description: Unique username of the model
+                          example: ProudRain
+                        registeredAt:
+                          type: string
+                          nullable: true
+                          pattern: ^(0[1-9]|1[0-2])/\d{4}$
+                          example: 01/2020
+                          description: Month and year the model registered
+                        lastActivityAt:
+                          type: string
+                          format: date-time
+                          nullable: true
+                          description: Date and time of last activity
+                          example: '2024-07-01T18:45:00Z'
+                        favoritesQty:
+                          type: integer
+                          nullable: true
+                          description: Number of favourites
+                          example: 1200
+                        friendsQty:
+                          type: integer
+                          nullable: true
+                          description: Number of friends
+                          example: 45
+                        tokens:
+                          type: integer
+                          nullable: true
+                          description: Current token balance
+                          example: 8500
+                        country:
+                          type: string
+                          nullable: true
+                          description: Model country code
+                          example: US
+                        language:
+                          type: string
+                          nullable: true
+                          description: Model primary language
+                          example: en
+                        gender:
+                          type: string
+                          nullable: true
+                          enum:
+                            - male
+                            - female
+                            - couple
+                            - trans
+                          x-enum: \StripChat\StudioStatistics\Enum\PublicGenderEnum
+                          description: Model gender
+                          example: female
+                        stripScore:
+                          type: integer
+                          nullable: true
+                          description: StripScore
+                          example: 92
+              example:
+                data:
+                  - username: ProudRain
+                    registeredAt: 01/2020
+                    lastActivityAt: '2024-07-01T18:45:00Z'
+                    favoritesQty: 1200
+                    friendsQty: 45
+                    tokens: 8500
+                    country: US
+                    language: en
+                    gender: female
+                    stripScore: 92
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/model-sessions/v1/studios/username/{studioUsername}/models-sessions:
+    get:
+      tags:
+        - Sessions
+      summary: Get Studio Models Sessions
+      description: |
+        Returns a filtered, paginated list of streaming sessions for the specified
+        studio models.<br/><br/>
+        Each item is a single session segment containing the model username, session
+        <code>type</code> (broadcast mode), start time, and duration in seconds.
+        Results are ordered by <code>startedAt</code> in descending order.<br/><br/>
+        <b>Required:</b>
+        <ul>
+          <li><code>usernames</code> — comma-separated model usernames (max 5000 characters)</li>
+          <li><code>createdAtFrom</code> — UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code></li>
+        </ul>
+        Optional: <code>createdAtTo</code> (defaults to the current server time).<br/><br/>
+        Pagination: default <b>limit=20</b>, maximum <b>1000</b>.
+        Any usernames in the filter that don't belong to models are ignored.
+        If the studio isn't found, the response is an empty <code>data</code> array.
+        <b>Note:</b> session data prior to <code>2026-08-20T00:00:00Z</code> is not available.
+      operationId: getStatsModelSessionsV1StudiosUsernameStudioUsernameModelsSessions
+      x-owner: monolith/model-sessions
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - name: usernames
+          in: query
+          description: |
+            Model usernames to include, separated by commas.
+            <b>Required</b>. The whole string can be up to <b>5,000</b> characters long.
+            Any usernames that aren't models are silently excluded from the results.
+          example:
+            - ProudRain
+            - ModelStar
+          required: true
+          style: form
+          explode: false
+          schema:
+            type: array
+            items:
+              type: string
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of streaming sessions. For example,
+            <code>type: public</code> with <code>duration: 3600</code> represents a one-hour public-show segment.
+            An empty <code>type</code> value marks a historical row recorded before session status was tracked.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - username
+                        - type
+                        - startedAt
+                        - duration
+                      properties:
+                        username:
+                          type: string
+                          description: Model username
+                          example: ProudRain
+                        type:
+                          $ref: '#/components/schemas/ModelSessionType'
+                        startedAt:
+                          type: string
+                          format: date-time
+                          description: Session start date and time (UTC)
+                          example: '2024-07-01T10:00:00Z'
+                        duration:
+                          type: integer
+                          description: Session duration in seconds
+                          example: 3600
+              example:
+                data:
+                  - username: ProudRain
+                    type: public
+                    startedAt: '2024-07-01T10:00:00Z'
+                    duration: 3600
+                  - username: ProudRain
+                    type: private
+                    startedAt: '2024-07-01T09:15:00Z'
+                    duration: 900
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-transactions-history:
+    get:
+      tags:
+        - Transactions
+      summary: Get Studio Transactions History
+      description: |
+        Returns a filtered, paginated list of raw transactions for the studio's models.<br/><br/>
+        <b>Required:</b> <code>createdAtFrom</code> (UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code>).<br/>
+        Optional filters: model <code>usernames</code>, <code>tipperUsernames</code>,
+        transaction <code>types</code>, <code>isAnonymous</code>, <code>createdAtTo</code>.<br/><br/>
+        Pagination: default <b>limit=20</b>, maximum <b>1000</b>.<br/>
+        <b>Note:</b> <code>tipperUsernames</code> cannot be combined with <code>isAnonymous=true</code>.
+      operationId: getStatsTokensHistoryV1StudiosUsernameStudioUsernameModelsTransactionsHistory
+      x-owner: monolith/tokens-history
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/tipperUsernames'
+        - $ref: '#/components/parameters/types'
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/isAnonymous'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of transactions. Each item includes an id, model username, tipper username,
+            type, anonymity flag, optional service vendor, token amount, and createdAt.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - id
+                        - username
+                        - tipperUsername
+                        - type
+                        - isAnonymous
+                        - serviceVendor
+                        - amount
+                        - createdAt
+                      properties:
+                        id:
+                          type: string
+                          minLength: 26
+                          maxLength: 26
+                          description: Transaction ID
+                        username:
+                          type: string
+                          description: Model username
+                          example: ProudRain
+                        tipperUsername:
+                          type: string
+                          maxLength: 26
+                          description: Masked tipper username (may be empty for anonymous tips)
+                        isAnonymous:
+                          type: boolean
+                          description: Whether the transaction is anonymous
+                          example: false
+                        type:
+                          $ref: '#/components/schemas/TransactionType'
+                        serviceVendor:
+                          type: string
+                          nullable: true
+                          description: Service vendor, if applicable
+                          example: null
+                        amount:
+                          type: integer
+                          description: Tokens amount
+                          example: 50
+                        createdAt:
+                          type: string
+                          format: date-time
+                          description: Transaction timestamp (UTC)
+                          example: '2024-07-01T10:15:30Z'
+              example:
+                data:
+                  - id: tx1_Uaj3h28dshayaeAh3yaq2a
+                    username: ProudRain
+                    tipperUsername: tp1_Kp9wQmXz4Lc7Vn2BdR8sTg
+                    isAnonymous: false
+                    type: tip
+                    serviceVendor: null
+                    amount: 50
+                    createdAt: '2024-07-01T10:15:30Z'
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-earnings:
+    get:
+      tags:
+        - Earnings
+      summary: Get Studio Models Earnings
+      description: |
+        Returns aggregated earnings, broken down by income type, for each of the studio's models over the selected
+        period.<br/><br/>
+        <b>Required:</b> <code>createdAtFrom</code> (UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code>).<br/>
+        Optional filters: model <code>usernames</code>, <code>tipperUsernames</code>,
+        <code>isAnonymous</code>, <code>createdAtTo</code>.<br/><br/>
+        Pagination: default <b>limit=20</b>, minimum <b>1</b>, maximum <b>500</b>.<br/>
+        <b>NOTE:</b> <code>tipperUsernames</code> cannot be combined with <code>isAnonymous=true</code>.
+      operationId: getStatsTokensHistoryV1StudiosUsernameStudioUsernameModelsEarnings
+      x-owner: monolith/tokens-history
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/tipperUsernames'
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/isAnonymous'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of models, each with an <code>earnings</code> object.
+            For example, <b>tips: 2550</b> means the model received 2,550 tokens in tips over the selected period.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - username
+                        - earnings
+                      properties:
+                        username:
+                          type: string
+                          description: Model username
+                          example: ProudRain
+                        earnings:
+                          $ref: '#/components/schemas/EarningsRecord'
+              example:
+                data:
+                  - username: ProudRain
+                    earnings:
+                      tips: 2550
+                      publicChatTips: 120
+                      privateChatTips: 80
+                      offlineTips: 10
+                      unlockChats: 50
+                      userTipsVR: 0
+                      publicChatTipsVR: 0
+                      privateChatTipsVR: 0
+                      anonymousTips: 30
+                      anonymousTipsVR: 0
+                      albumSales: 200
+                      photoSalesPM: 40
+                      audios: 15
+                      videoSales: 300
+                      massMessages: 25
+                      privateShows: 900
+                      exclusivePrivates: 450
+                      exclusivePrivatesNoVideo: 0
+                      p2pAudios: 0
+                      spyOnPrivates: 60
+                      spyOnPrivatesVR: 0
+                      groupShows: 100
+                      ticketShows: 75
+                      messengers: 20
+                      publicShowRecordings: 0
+                      fanClubSoldiers: 35
+                      fanClubLords: 50
+                      fanClubPrinces: 100
+                      contestWins: 0
+                      otherIncomes: 5
+                      modelRefunds: 0
+                      autoRefundCancelTkts: 0
+                      totalEarnings: 5215
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-tokens-per-hour:
+    get:
+      tags:
+        - Earnings
+      summary: Get Tokens Per Hour
+      description: |
+        Returns hourly token totals for the studio's models, broken down by income type.
+        Each row represents one model for a single one-hour UTC period.<br/><br/>
+        <b>Required:</b> <code>createdAtFrom</code> (UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code>).<br/>
+        Optional filters: model <code>usernames</code>, <code>isAnonymous</code>,
+        <code>createdAtTo</code> (defaults to now).<br/><br/>
+        Pagination: default <b>limit=20</b>, minimum <b>1</b>, maximum <b>500</b>.
+      operationId: getStatsTokensHistoryV1StudiosUsernameStudioUsernameModelsTokensPerHour
+      x-owner: monolith/tokens-history
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/isAnonymous'
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of hourly rows. <code>period</code> is the start of the one-hour window (UTC).
+            The remaining fields correspond to the earnings categories (tokens earned during that hour).
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - username
+                        - period
+                        - totalEarnings
+                        - tips
+                        - publicChatTips
+                        - privateChatTips
+                        - offlineTips
+                        - unlockChats
+                        - userTipsVR
+                        - publicChatTipsVR
+                        - privateChatTipsVR
+                        - anonymousTips
+                        - anonymousTipsVR
+                        - albumSales
+                        - photoSalesPM
+                        - audios
+                        - videoSales
+                        - massMessages
+                        - privateShows
+                        - exclusivePrivates
+                        - exclusivePrivatesNoVideo
+                        - p2pAudios
+                        - spyOnPrivates
+                        - spyOnPrivatesVR
+                        - groupShows
+                        - ticketShows
+                        - messengers
+                        - publicShowRecordings
+                        - fanClubSoldiers
+                        - fanClubLords
+                        - fanClubPrinces
+                        - contestWins
+                        - modelRefunds
+                        - autoRefundCancelTkts
+                        - otherIncomes
+                      properties:
+                        username:
+                          type: string
+                          description: Model username
+                          example: ProudRain
+                        period:
+                          type: string
+                          description: Start of the 1-hour UTC period
+                          example: '2024-07-01T10:00:00Z'
+                        totalEarnings:
+                          type: integer
+                          format: int32
+                          description: Total sum of all earnings in this hour
+                          example: 350
+                        tips:
+                          type: integer
+                          description: Tips from users
+                          example: 100
+                        publicChatTips:
+                          type: integer
+                          description: Tips from users in the public chat
+                          example: 20
+                        privateChatTips:
+                          type: integer
+                          description: Tips from users in the private chat
+                          example: 10
+                        offlineTips:
+                          type: integer
+                          description: When users tip while the model is offline
+                          example: 0
+                        unlockChats:
+                          type: integer
+                          description: When users pay to be able to message the model
+                          example: 0
+                        userTipsVR:
+                          type: integer
+                          description: Tips from users in VR
+                          example: 0
+                        publicChatTipsVR:
+                          type: integer
+                          description: Tips from users in the public chat in VR
+                          example: 0
+                        privateChatTipsVR:
+                          type: integer
+                          description: Tips from users in the private chat in VR
+                          example: 0
+                        anonymousTips:
+                          type: integer
+                          description: Tips from users sent anonymously
+                          example: 5
+                        anonymousTipsVR:
+                          type: integer
+                          description: Tips from users sent anonymously in VR
+                          example: 0
+                        albumSales:
+                          type: integer
+                          description: For selling albums
+                          example: 0
+                        photoSalesPM:
+                          type: integer
+                          description: For selling individual photos
+                          example: 0
+                        audios:
+                          type: integer
+                          description: For selling audio content
+                          example: 0
+                        videoSales:
+                          type: integer
+                          description: When users pay to unlock paid videos
+                          example: 0
+                        massMessages:
+                          type: integer
+                          description: For mass messages with different types of content
+                          example: 0
+                        privateShows:
+                          type: integer
+                          description: For Private shows
+                          example: 150
+                        exclusivePrivates:
+                          type: integer
+                          description: For Exclusive Private shows
+                          example: 50
+                        exclusivePrivatesNoVideo:
+                          type: integer
+                          description: For Exclusive Privates without video from users
+                          example: 0
+                        p2pAudios:
+                          type: integer
+                          description: For audio calls
+                          example: 0
+                        spyOnPrivates:
+                          type: integer
+                          description: When users spy on Private shows
+                          example: 15
+                        spyOnPrivatesVR:
+                          type: integer
+                          description: When users spy on Private shows in VR
+                          example: 0
+                        groupShows:
+                          type: integer
+                          description: For group shows
+                          example: 0
+                        ticketShows:
+                          type: integer
+                          description: For ticket shows
+                          example: 0
+                        messengers:
+                          type: integer
+                          description: For messenger earnings
+                          example: 0
+                        publicShowRecordings:
+                          type: integer
+                          description: For recordings of public shows
+                          example: 0
+                        fanClubSoldiers:
+                          type: integer
+                          description: When users pay for Fan Club Soldier subscription
+                          example: 0
+                        fanClubLords:
+                          type: integer
+                          description: When users pay for Fan Club Lord subscription
+                          example: 0
+                        fanClubPrinces:
+                          type: integer
+                          description: When users pay for Fan Club Prince subscription
+                          example: 0
+                        contestWins:
+                          type: integer
+                          description: For winning tokens in contests
+                          example: 0
+                        modelRefunds:
+                          type: integer
+                          description: Tokens refunded by the model
+                          example: 0
+                        autoRefundCancelTkts:
+                          type: integer
+                          description: Tokens refunded automatically for canceled tickets
+                          example: 0
+                        otherIncomes:
+                          type: integer
+                          description: Any other source of income
+                          example: 0
+              example:
+                data:
+                  - username: ProudRain
+                    period: '2024-07-01T10:00:00Z'
+                    totalEarnings: 350
+                    tips: 100
+                    publicChatTips: 20
+                    privateChatTips: 10
+                    offlineTips: 0
+                    unlockChats: 0
+                    userTipsVR: 0
+                    publicChatTipsVR: 0
+                    privateChatTipsVR: 0
+                    anonymousTips: 5
+                    anonymousTipsVR: 0
+                    albumSales: 0
+                    photoSalesPM: 0
+                    audios: 0
+                    videoSales: 0
+                    massMessages: 0
+                    privateShows: 150
+                    exclusivePrivates: 50
+                    exclusivePrivatesNoVideo: 0
+                    p2pAudios: 0
+                    spyOnPrivates: 15
+                    spyOnPrivatesVR: 0
+                    groupShows: 0
+                    ticketShows: 0
+                    messengers: 0
+                    publicShowRecordings: 0
+                    fanClubSoldiers: 0
+                    fanClubLords: 0
+                    fanClubPrinces: 0
+                    contestWins: 0
+                    modelRefunds: 0
+                    autoRefundCancelTkts: 0
+                    otherIncomes: 0
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-tippers:
+    get:
+      tags:
+        - Tippers
+      summary: Get Studio Models Tippers
+      description: |
+        Returns model-tipper pairs with aggregated non-anonymous earnings for the selected period.<br/><br/>
+        <b>Required:</b> <code>createdAtFrom</code> (UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code>).<br/>
+        Optional filters: model <code>usernames</code>, <code>tipperUsernames</code>, <code>createdAtTo</code>.<br/><br/>
+        Results always exclude anonymous tips. Pagination: default <b>limit=20</b>,
+        minimum <b>1</b>, maximum <b>500</b>.
+      operationId: getStatsTokensHistoryV1StudiosUsernameStudioUsernameModelsTippers
+      x-owner: monolith/tokens-history
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/tipperUsernames'
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of model-tipper pairs. Each item includes the model username, tipper username,
+            and a non-anonymous <code>earnings</code> breakdown.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - username
+                        - tipperUsername
+                        - earnings
+                      properties:
+                        username:
+                          type: string
+                          description: Model username
+                          example: ProudRain
+                        tipperUsername:
+                          type: string
+                          maxLength: 26
+                          description: Masked tipper username
+                        earnings:
+                          $ref: '#/components/schemas/NonAnonymousEarningsRecord'
+              example:
+                data:
+                  - username: ProudRain
+                    tipperUsername: tp1_Kp9wQmXz4Lc7Vn2BdR8sTg
+                    earnings:
+                      tips: 500
+                      publicChatTips: 50
+                      privateChatTips: 20
+                      offlineTips: 0
+                      unlockChats: 0
+                      userTipsVR: 0
+                      publicChatTipsVR: 0
+                      privateChatTipsVR: 0
+                      albumSales: 0
+                      photoSalesPM: 0
+                      audios: 0
+                      videoSales: 0
+                      massMessages: 0
+                      privateShows: 200
+                      exclusivePrivates: 0
+                      exclusivePrivatesNoVideo: 0
+                      p2pAudios: 0
+                      spyOnPrivates: 0
+                      spyOnPrivatesVR: 0
+                      groupShows: 0
+                      ticketShows: 0
+                      messengers: 0
+                      publicShowRecordings: 0
+                      fanClubSoldiers: 0
+                      fanClubLords: 0
+                      fanClubPrinces: 0
+                      contestWins: 0
+                      otherIncomes: 0
+                      modelRefunds: 0
+                      autoRefundCancelTkts: 0
+                      totalEarnings: 770
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-peak-earnings-period:
+    get:
+      tags:
+        - Peak Periods
+      summary: Get Studio Models Peak Earnings Periods
+      description: |
+        Returns the top <b>3</b> hourly peak-earning windows for each UTC calendar day,
+        for every studio model, over the selected period.<br/><br/>
+        <b>Required:</b> <code>createdAtFrom</code> (UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code>).<br/>
+        Optional filters: model <code>usernames</code>, <code>createdAtTo</code>
+        (defaults to now).<br/><br/>
+        Days with no peaks are omitted. Each day contains up to 3 periods, each formatted as
+        <code>YYYY-MM-DDTHH:mm:ssZ - YYYY-MM-DDTHH:mm:ssZ</code>.<br/>
+        Pagination: default <b>limit=20</b>, maximum <b>500</b> (models).
+      operationId: getStatsTokensHistoryV1StudiosUsernameStudioUsernameModelsPeakEarningsPeriods
+      x-owner: monolith/tokens-history
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of models, each with UTC days and their top 3 hourly peak periods.
+            Example: <code>2024-07-01T09:00:00Z - 2024-07-01T10:00:00Z</code> is a one-hour window.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - username
+                        - days
+                      properties:
+                        username:
+                          type: string
+                          description: Model username
+                          example: ProudRain
+                        days:
+                          type: array
+                          description: UTC calendar days that have peak earnings periods (days without peaks are omitted)
+                          items:
+                            type: object
+                            required:
+                              - date
+                              - top3EarningsPeriods
+                            properties:
+                              date:
+                                type: string
+                                format: date
+                                description: UTC calendar day (YYYY-MM-DD)
+                                example: '2024-07-01'
+                              top3EarningsPeriods:
+                                type: array
+                                description: Top 3 hourly earnings periods for the day
+                                items:
+                                  type: string
+                                  description: Earnings period in format 'YYYY-MM-DDTHH:mm:ssZ - YYYY-MM-DDTHH:mm:ssZ'
+                                  example: 2024-07-01T09:00:00Z - 2024-07-01T10:00:00Z
+                                maxItems: 3
+                                minItems: 1
+              example:
+                data:
+                  - username: ProudRain
+                    days:
+                      - date: '2024-07-01'
+                        top3EarningsPeriods:
+                          - 2024-07-01T09:00:00Z - 2024-07-01T10:00:00Z
+                          - 2024-07-01T20:00:00Z - 2024-07-01T21:00:00Z
+                          - 2024-07-01T14:00:00Z - 2024-07-01T15:00:00Z
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+  /api/stats/tokens-history/v1/studios/username/{studioUsername}/earnings/paying-users:
+    get:
+      tags:
+        - Earnings
+      summary: Get Studio Paying Users
+      description: |
+        Returns the tippers who paid the studio's models during the selected period,
+        with an earnings breakdown per tipper (aggregated across the filtered models).<br/><br/>
+        <b>Required:</b> <code>createdAtFrom</code> (UTC, <code>YYYY-MM-DDTHH:mm:ssZ</code>).<br/>
+        Optional filters: model <code>usernames</code>, <code>createdAtTo</code>.<br/><br/>
+        Anonymous tips are excluded. Pagination: default <b>limit=20</b>,
+        minimum <b>1</b>, maximum <b>500</b>.
+      operationId: getStatsTokensHistoryV1StudiosUsernameStudioUsernameEarningsPayingUsers
+      x-owner: monolith/tokens-history
+      x-withDto: true
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/studioUsername'
+        - $ref: '#/components/parameters/usernames'
+        - $ref: '#/components/parameters/createdAtFrom'
+        - $ref: '#/components/parameters/createdAtTo'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+      responses:
+        '200':
+          description: |
+            List of paying tippers. Each item includes a <code>tipperUsername</code> and an
+            <code>earnings</code> breakdown for the selected period.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                        - tipperUsername
+                        - earnings
+                      properties:
+                        tipperUsername:
+                          type: string
+                          maxLength: 26
+                          description: Masked tipper username
+                        earnings:
+                          $ref: '#/components/schemas/EarningsRecord'
+              example:
+                data:
+                  - tipperUsername: tp1_Kp9wQmXz4Lc7Vn2BdR8sTg
+                    earnings:
+                      tips: 800
+                      publicChatTips: 100
+                      privateChatTips: 50
+                      offlineTips: 0
+                      unlockChats: 0
+                      userTipsVR: 0
+                      publicChatTipsVR: 0
+                      privateChatTipsVR: 0
+                      anonymousTips: 0
+                      anonymousTipsVR: 0
+                      albumSales: 0
+                      photoSalesPM: 0
+                      audios: 0
+                      videoSales: 0
+                      massMessages: 0
+                      privateShows: 400
+                      exclusivePrivates: 200
+                      exclusivePrivatesNoVideo: 0
+                      p2pAudios: 0
+                      spyOnPrivates: 0
+                      spyOnPrivatesVR: 0
+                      groupShows: 0
+                      ticketShows: 0
+                      messengers: 0
+                      publicShowRecordings: 0
+                      fanClubSoldiers: 0
+                      fanClubLords: 0
+                      fanClubPrinces: 0
+                      contestWins: 0
+                      otherIncomes: 0
+                      modelRefunds: 0
+                      autoRefundCancelTkts: 0
+                      totalEarnings: 1550
+        '400':
+          $ref: '#/components/responses/400BadRequest'
+        '403':
+          $ref: '#/components/responses/403Forbidden'
+        '404':
+          $ref: '#/components/responses/404NotFound'
+        '429':
+          $ref: '#/components/responses/429TooManyRequests'
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: API-Key
+      description: API key unique to your studio (copy it from <a href="https://stripchat.com/studio/api" target="_blank">Studio → API</a>)
+  responses:
+    400BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            description: ''
+            properties:
+              error:
+                type: string
+                example: Invalid input params
+              data:
+                type: object
+                example:
+                  someKey: error message
+    429TooManyRequests:
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            description: ''
+            properties:
+              error:
+                type: string
+                example: Too many requests
+              data:
+                type: array
+                items: {}
+                example: []
+            type: object
+    403Forbidden:
+      description: Access denied
+      content:
+        application/json:
+          schema:
+            description: ''
+            properties:
+              error:
+                type: string
+                example: Error 403
+            type: object
+    404NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: Entity not found
+              data:
+                type: object
+                example: []
+  parameters:
+    studioUsername:
+      name: studioUsername
+      in: path
+      required: true
+      description: Name of your studio
+      schema:
+        type: string
+        example: Studiostar
+    usernames:
+      name: usernames
+      in: query
+      description: |
+        Optional filter by model usernames, separated by commas.
+        The whole string can be up to <b>5,000</b> characters long.
+      example:
+        - ProudRain
+        - ModelStar
+      style: form
+      explode: false
+      schema:
+        type: array
+        items:
+          type: string
+    limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        default: 20
+    offset:
+      name: offset
+      in: query
+      schema:
+        type: integer
+        default: 0
+    createdAtFrom:
+      name: createdAtFrom
+      in: query
+      required: true
+      description: |
+        Start of the period (inclusive). Date and time in UTC:
+        <b>YYYY-MM-DDTHH:mm:ssZ</b>
+      schema:
+        type: string
+        format: date-time
+        example: '2024-07-01T00:00:00Z'
+    createdAtTo:
+      name: createdAtTo
+      in: query
+      required: false
+      description: |
+        End of the period (inclusive). Date and time in UTC:
+        <b>YYYY-MM-DDTHH:mm:ssZ</b>.<br/>
+        If omitted, the server uses the current time.
+      schema:
+        type: string
+        format: date-time
+        example: '2024-07-31T23:59:59Z'
+    tipperUsernames:
+      name: tipperUsernames
+      in: query
+      description: |
+        Optional filter by tipper masked usernames, separated by commas.
+        The whole string can be up to <b>5,000</b> characters long.
+        <b>Note:</b> cannot be combined with <code>isAnonymous=true</code>.
+      example:
+        - tp1_Kp9wQmXz4Lc7Vn2BdR8sTg
+        - tp1_9dQz3XvNmT2KpLr7YsWb4A
+      style: form
+      explode: false
+      schema:
+        type: array
+        items:
+          type: string
+    types:
+      name: types
+      in: query
+      description: |
+        Optional filter by transaction type, separated by commas.
+        Use values from the <code>TransactionType</code> enum
+        (for example: <code>tip</code>, <code>privateShow</code>, <code>albumSale</code>).
+      example:
+        - tip
+        - privateShow
+        - albumSale
+      style: form
+      explode: false
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/TransactionType'
+    isAnonymous:
+      name: isAnonymous
+      in: query
+      description: |
+        Filter by anonymous transactions:
+        <code>true</code> returns only anonymous tips,
+        <code>false</code> returns only non-anonymous transactions,
+        and omitting the parameter returns both.
+      schema:
+        type: boolean
+        example: false
+  schemas:
+    ModelSessionType:
+      type: string
+      description: |
+        Broadcast mode of the session segment.<br/>
+        Legacy mappings applied by the API:
+        <code>virtualPrivate</code> → <code>spy</code>,
+        <code>p2p</code> → <code>exclusivePrivates</code>,
+        <code>p2pVoice</code> → <code>exclusivePrivatesVr</code>.<br/>
+        Empty string (<code>""</code>) marks historical rows recorded before session
+        status started being tracked.
+      enum:
+        - ''
+        - 'off'
+        - idle
+        - public
+        - private
+        - spy
+        - exclusivePrivates
+        - exclusivePrivatesVr
+        - groupShow
+        - ticketShow
+      example: public
+      x-enum: \StripChat\ModelSessions\Enum\ModelSessionTypeEnum
+    TransactionType:
+      type: string
+      enum:
+        - albumSale
+        - photoSalePM
+        - audio
+        - massMessage
+        - videoSale
+        - tip
+        - privateShow
+        - exclusivePrivate
+        - p2pAudio
+        - voiceMessage
+        - spyOnPrivate
+        - spyOnPrivateVR
+        - contestWin
+        - referral
+        - modelReferralProgram
+        - refund
+        - outReversal
+        - prize
+        - promo
+        - purchase
+        - creditCardVerification
+        - avpCreditCard
+        - offlineTip
+        - publicChatTip
+        - privateChatTip
+        - publicTipsVR
+        - privateChatTipVR
+        - anonymousTip
+        - anonymousTipVR
+        - goldMembership
+        - unlockChat
+        - userTipVR
+        - exclusivePrivateNoVideo
+        - groupShow
+        - ticketShow
+        - messenger
+        - fanClubSubscription
+        - fanClubSoldier
+        - fanClubLord
+        - fanClubPrince
+        - userReferralProgram
+        - publicShowRecording
+        - giftCreated
+        - modelRefund
+      x-enum: \StripChat\TokensHistory\Sdk\Enums\PublicTransactionType
+      description: |
+        Public transaction type used in filters and transaction history responses.
+        Common values: <code>tip</code>, <code>privateShow</code>, <code>exclusivePrivate</code>,
+        <code>albumSale</code>, <code>videoSale</code>, <code>spyOnPrivate</code>,
+        <code>groupShow</code>, <code>ticketShow</code>, <code>fanClubSoldier</code>.
+      example: tip
+    EarningsRecord:
+      description: |
+        Token earnings broken down by income type for the selected period.
+        All amounts are integers in tokens. <code>totalEarnings</code> is the sum of all categories.
+      type: object
+      required:
+        - tips
+        - publicChatTips
+        - privateChatTips
+        - offlineTips
+        - unlockChats
+        - userTipsVR
+        - publicChatTipsVR
+        - privateChatTipsVR
+        - anonymousTips
+        - anonymousTipsVR
+        - albumSales
+        - photoSalesPM
+        - audios
+        - videoSales
+        - massMessages
+        - privateShows
+        - exclusivePrivates
+        - exclusivePrivatesNoVideo
+        - p2pAudios
+        - spyOnPrivates
+        - spyOnPrivatesVR
+        - groupShows
+        - ticketShows
+        - messengers
+        - publicShowRecordings
+        - fanClubSoldiers
+        - fanClubLords
+        - fanClubPrinces
+        - contestWins
+        - otherIncomes
+        - modelRefunds
+        - autoRefundCancelTkts
+        - totalEarnings
+      properties:
+        tips:
+          type: integer
+          description: Tips from users
+          example: 2550
+        publicChatTips:
+          type: integer
+          description: Tips from users in the public chat
+          example: 120
+        privateChatTips:
+          type: integer
+          description: Tips from users in the private chat
+          example: 80
+        offlineTips:
+          type: integer
+          description: When users tip while the model is offline
+          example: 10
+        unlockChats:
+          type: integer
+          description: When users pay to be able to message the model
+          example: 50
+        userTipsVR:
+          type: integer
+          description: Tips from users in VR
+          example: 0
+        publicChatTipsVR:
+          type: integer
+          description: Tips from users in the public chat in VR
+          example: 0
+        privateChatTipsVR:
+          type: integer
+          description: Tips from users in the private chat in VR
+          example: 0
+        anonymousTips:
+          type: integer
+          description: Tips from users sent anonymously
+          example: 30
+        anonymousTipsVR:
+          type: integer
+          description: Tips from users sent anonymously in VR
+          example: 0
+        albumSales:
+          type: integer
+          description: For selling albums
+          example: 200
+        photoSalesPM:
+          type: integer
+          description: For selling individual photos
+          example: 40
+        audios:
+          type: integer
+          description: For selling audio content
+          example: 15
+        videoSales:
+          type: integer
+          description: When users pay to unlock paid videos
+          example: 300
+        massMessages:
+          type: integer
+          description: For mass messages with different types of content
+          example: 25
+        privateShows:
+          type: integer
+          description: For Private shows
+          example: 900
+        exclusivePrivates:
+          type: integer
+          description: For Exclusive Private shows
+          example: 450
+        exclusivePrivatesNoVideo:
+          type: integer
+          description: For Exclusive Privates without video from users
+          example: 0
+        p2pAudios:
+          type: integer
+          description: For audio calls
+          example: 0
+        spyOnPrivates:
+          type: integer
+          description: When users spy on Private shows
+          example: 60
+        spyOnPrivatesVR:
+          type: integer
+          description: When users spy on Private shows in VR
+          example: 0
+        groupShows:
+          type: integer
+          description: For group shows
+          example: 100
+        ticketShows:
+          type: integer
+          description: For ticket shows
+          example: 75
+        messengers:
+          type: integer
+          description: For messenger earnings
+          example: 20
+        publicShowRecordings:
+          type: integer
+          description: For recordings of public shows
+          example: 0
+        fanClubSoldiers:
+          type: integer
+          description: When users pay for Fan Club Soldier subscription
+          example: 35
+        fanClubLords:
+          type: integer
+          description: When users pay for Fan Club Lord subscription
+          example: 50
+        fanClubPrinces:
+          type: integer
+          description: When users pay for Fan Club Prince subscription
+          example: 100
+        contestWins:
+          type: integer
+          description: For winning tokens in contests
+          example: 0
+        otherIncomes:
+          type: integer
+          description: Any other source of income
+          example: 5
+        modelRefunds:
+          type: integer
+          description: Tokens refunded by the model
+          example: 0
+        autoRefundCancelTkts:
+          type: integer
+          description: Tokens refunded automatically for canceled tickets
+          example: 0
+        totalEarnings:
+          type: integer
+          description: Total earnings in tokens for the period
+          example: 5215
+    NonAnonymousEarningsRecord:
+      description: |
+        Non-anonymous token earnings broken down by income type for the selected period.
+        Same structure as <code>EarningsRecord</code>, but without anonymous tip categories.
+        All amounts are integers in tokens.
+      type: object
+      required:
+        - tips
+        - publicChatTips
+        - privateChatTips
+        - offlineTips
+        - unlockChats
+        - userTipsVR
+        - publicChatTipsVR
+        - privateChatTipsVR
+        - albumSales
+        - photoSalesPM
+        - audios
+        - videoSales
+        - massMessages
+        - privateShows
+        - exclusivePrivates
+        - exclusivePrivatesNoVideo
+        - p2pAudios
+        - spyOnPrivates
+        - spyOnPrivatesVR
+        - groupShows
+        - ticketShows
+        - messengers
+        - publicShowRecordings
+        - fanClubSoldiers
+        - fanClubLords
+        - fanClubPrinces
+        - contestWins
+        - otherIncomes
+        - modelRefunds
+        - autoRefundCancelTkts
+        - totalEarnings
+      properties:
+        tips:
+          type: integer
+          description: Tips from users
+          example: 2550
+        publicChatTips:
+          type: integer
+          description: Tips from users in the public chat
+          example: 120
+        privateChatTips:
+          type: integer
+          description: Tips from users in the private chat
+          example: 80
+        offlineTips:
+          type: integer
+          description: When users tip while the model is offline
+          example: 10
+        unlockChats:
+          type: integer
+          description: When users pay to be able to message the model
+          example: 50
+        userTipsVR:
+          type: integer
+          description: Tips from users in VR
+          example: 0
+        publicChatTipsVR:
+          type: integer
+          description: Tips from users in the public chat in VR
+          example: 0
+        privateChatTipsVR:
+          type: integer
+          description: Tips from users in the private chat in VR
+          example: 0
+        albumSales:
+          type: integer
+          description: For selling albums
+          example: 200
+        photoSalesPM:
+          type: integer
+          description: For selling individual photos
+          example: 40
+        audios:
+          type: integer
+          description: For selling audio content
+          example: 15
+        videoSales:
+          type: integer
+          description: When users pay to unlock paid videos
+          example: 300
+        massMessages:
+          type: integer
+          description: For mass messages with different types of content
+          example: 25
+        privateShows:
+          type: integer
+          description: For Private shows
+          example: 900
+        exclusivePrivates:
+          type: integer
+          description: For Exclusive Private shows
+          example: 450
+        exclusivePrivatesNoVideo:
+          type: integer
+          description: For Exclusive Privates without video from users
+          example: 0
+        p2pAudios:
+          type: integer
+          description: For audio calls
+          example: 0
+        spyOnPrivates:
+          type: integer
+          description: When users spy on Private shows
+          example: 60
+        spyOnPrivatesVR:
+          type: integer
+          description: When users spy on Private shows in VR
+          example: 0
+        groupShows:
+          type: integer
+          description: For group shows
+          example: 100
+        ticketShows:
+          type: integer
+          description: For ticket shows
+          example: 75
+        messengers:
+          type: integer
+          description: For messenger earnings
+          example: 20
+        publicShowRecordings:
+          type: integer
+          description: For recordings of public shows
+          example: 0
+        fanClubSoldiers:
+          type: integer
+          description: When users pay for Fan Club Soldier subscription
+          example: 35
+        fanClubLords:
+          type: integer
+          description: When users pay for Fan Club Lord subscription
+          example: 50
+        fanClubPrinces:
+          type: integer
+          description: When users pay for Fan Club Prince subscription
+          example: 100
+        contestWins:
+          type: integer
+          description: For winning tokens in contests
+          example: 0
+        otherIncomes:
+          type: integer
+          description: Any other source of income
+          example: 5
+        modelRefunds:
+          type: integer
+          description: Tokens refunded by the model
+          example: 0
+        autoRefundCancelTkts:
+          type: integer
+          description: Tokens refunded automatically for canceled tickets
+          example: 0
+        totalEarnings:
+          type: integer
+          description: Total earnings in tokens for the period
+          example: 5185

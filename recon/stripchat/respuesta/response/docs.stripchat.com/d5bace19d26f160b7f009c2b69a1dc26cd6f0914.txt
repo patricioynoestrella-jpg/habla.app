@@ -1,0 +1,52 @@
+GET / HTTP/1.1
+Host: docs.stripchat.com
+User-Agent: Mozilla/5.0 (Macintosh; U; PPC Mac OS X 10_10_3 rv:2.0; so-DJ) AppleWebKit/533.15.6 (KHTML, like Gecko) Version/4.0.2 Safari/533.15.6
+Accept-Encoding: gzip
+
+HTTP/1.1 200 OK
+Connection: close
+Accept-Ranges: bytes
+Access-Control-Allow-Headers: DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type
+Access-Control-Allow-Methods: GET, POST, OPTIONS
+Access-Control-Allow-Origin: *
+Alt-Svc: h3=":443"; ma=86400
+Cache-Control: max-age=86400
+Cf-Cache-Status: DYNAMIC
+Cf-Ray: a6d9802a7bc2244e-DFW
+Content-Security-Policy: frame-ancestors 'none'
+Content-Type: text/html
+Date: Mon, 21 Dec 2026 20:05:16 GMT
+Etag: "6b0d6423-147"
+Expires: Tue, 22 Dec 2026 20:05:16 GMT
+Last-Modified: Mon, 30 Nov 2026 11:55:15 GMT
+Nel: {"report_to":"cf-nel","success_fraction":0.01,"max_age":604800}
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=EcD2O1yRUObEMxHNRUd4EuvKyu5TQVH%2F4XL5DeQIzL1YW28OqVLs3ytj49DU19ZMUNbYYjo4hmohDycQfmDULY9BjAR1X6rY57NsP5Um96A%2B6PPsO36yLhOHV2vc3XRinZX87A%3D%3D"}]}
+Server: cloudflare
+Set-Cookie: __cf_bm=pxIGCvh7AsvsypjIWBpkKlhD.urS0P6aRigiX0R1p6Q-1797883516.5600905-1.0.1.1-u806dw2lcyhm6kR5rlLJMMRyewbho1Wc8pOT_TXftAzIyGcHmfUBRQKwtt6oFxh0VuLqDELwBhOJ12a6H4Fw9oXxS2SdzynQ9DX9fpyc5v3iw0jchJ2KegeG2CeUQQ9IHDrXVbOWaBqDwJmKlGt7FA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=stripchat.com; Expires=Mon, 21 Dec 2026 20:35:16 GMT
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Vary: Accept-Encoding
+X-Frame-Options: DENY
+
+<!-- HTML for static distribution bundle build -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Swagger UI</title>
+    <link rel="stylesheet" type="text/css" href="./swagger-ui.css" />
+    <link rel="stylesheet" type="text/css" href="index.css" />
+    <link rel="icon" type="image/png" href="./favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="./favicon-16x16.png" sizes="16x16" />
+  </head>
+
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="./swagger-ui-bundle.js" charset="UTF-8"> </script>
+    <script src="./swagger-ui-standalone-preset.js" charset="UTF-8"> </script>
+    <script src="./swagger-initializer.js" charset="UTF-8"> </script>
+  </body>
+</html>
+
+
+
+https://docs.stripchat.com

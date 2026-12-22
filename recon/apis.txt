@@ -1,0 +1,10 @@
+https://app-api.nft.crypto.com
+https://api.nft.crypto.com
+https://chat.oex.crypto.com
+https://chat.crypto.com
+https://crypto-coin-info-api.crypto.com
+https://crypto-i2c-core-api.crypto.com
+https://deriv-api.crypto.com
+https://custody.crypto.com
+https://data.crypto.com
+https://deriv-web-api.crypto.com

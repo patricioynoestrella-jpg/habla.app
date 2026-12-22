@@ -1,0 +1,12 @@
+Stripchat Studio Statistics API @dev
+servers: [{'url': 'https://stripchat.com', 'description': 'prod'}]
+total paths: 9
+GET /api/stats/model-sessions/v1/studios/username/{studioUsername}/models-sessions -> Get Studio Models Sessions
+GET /api/stats/model-stats/v1/studios/username/{studioUsername}/models -> Get Studio Models List
+GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/earnings/paying-users -> Get Studio Paying Users
+GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-earnings -> Get Studio Models Earnings
+GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-peak-earnings-period -> Get Studio Models Peak Earnings Periods
+GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-tippers -> Get Studio Models Tippers
+GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-tokens-per-hour -> Get Tokens Per Hour
+GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-transactions-history -> Get Studio Transactions History
+GET /api/stats/v2/studios/username/{studioUsername}/models/username/{modelUsername} -> Get Studio Model Payments

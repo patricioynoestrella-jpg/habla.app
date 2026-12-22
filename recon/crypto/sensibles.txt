@@ -1,0 +1,68 @@
+extraidas: 266
+
+=== ExternalConnectionSecretKey ===
+ query ExternalConnectionSecretKey {
+  externalConnectionSecretKey {
+    expireAt
+    secretKey
+  }
+}
+
+=== GenerateExternalConnectionSecretKey ===
+ mutation GenerateExternalConnectionSecretKey {
+  generateExternalConnectionSecretKey {
+    expireAt
+    secretKey
+  }
+}
+
+=== getCreditCards ===
+ query getCreditCards {
+  creditCards {
+    firstSixDigits
+    lastFourDigits
+    isExpired
+    isBlocked
+    cardType
+    uuid
+    createdAt
+    isBillingAddressProvided
+  }
+}
+
+=== getUserMFAConfig ===
+ query getUserMFAConfig {
+    me {
+      userMFAConfig {
+        requireAcceptingBidOrOffer2FA
+        requireCreatingListing2FA
+      }
+    }
+  }
+
+=== updateUserMFAConfig ===
+ mutation updateUserMFAConfig(
+    $clientOtpCode: String
+    $otpCode: String
+    $requireAcceptingBidOrOffer2FA: Boolean
+    $requireCreatingListing2FA: Boolean
+  ) {
+    updateUserMFAConfig(
+      clientOtpCode: $clientOtpCode
+      otpCode: $otpCode
+      requireAcceptingBidOrOffer2FA: $requireAcceptingBidOrOffer2FA
+      requireCreatingListing2FA: $requireCreatingListing2FA
+    ) {
+      requireAcceptingBidOrOffer2FA
+      requireCreatingListing2FA
+    }
+  }
+
+=== getMyWallets ===
+ query getMyWallets {
+    wallets {
+      network
+      address
+      status
+    }
+  }

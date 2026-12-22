@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Habla</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f4f5f8;
+  --text:#1b1f24;
+  --muted:#5b6570;
+  --card:#ffffff;
+  --border:#d9dee5;
+  --fs:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101319;
+    --text:#eef1f5;
+    --muted:#9aa5b1;
+    --card:#1b2028;
+    --border:#2d3541;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101319;
+  --text:#eef1f5;
+  --muted:#9aa5b1;
+  --card:#1b2028;
+  --border:#2d3541;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:system-ui,sans-serif;
+}
+#app{height:100vh;display:flex;flex-direction:column}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 12px;
+}
+h1{margin:0;font-size:20px}
+.firma{font-size:11px;color:var(--muted)}
+.controles{display:flex;gap:8px;align-items:center;font-size:14px}
+button{font-family:inherit}
+#stage{position:relative;flex:1;min-height:0}
+#pager{
+  height:100%;
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+}
+.page{
+  flex:0 0 100%;
+  scroll-snap-align:start;
+  overflow-y:auto;
+  padding:4px 72px 30px 12px;
+}
+.page h2{font-size:23px;margin:4px 0 10px}
+.lista{display:grid;gap:9px}
+.frase{
+  width:100%;
+  text-align:left;
+  font-size:var(--fs);
+  padding:16px;
+  min-height:66px;
+  border-radius:15px;
+  border:0;
+  background:#e8eefc;
+  color:#111;
+}
+.rapido{display:flex;gap:8px;margin-bottom:12px}
+.rapido input{
+  flex:1;
+  font-size:18px;
+  padding:13px;
+  border-radius:13px;
+  border:2px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+}
+.rapido button{
+  padding:0 16px;
+  border:0;
+  border-radius:13px;
+  background:#2457d6;
+  color:#fff;
+  font-size:18px;
+}
+.libre textarea{
+  width:100%;
+  min-height:150px;
+  font-size:var(--fs);
+  padding:13px;
+  border-radius:15px;
+  border:2px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+}
+.decir{
+  margin-top:10px;
+  width:100%;
+  font-size:22px;
+  padding:17px;
+  border:0;
+  border-radius:15px;
+  background:#2457d6;
+  color:#fff;
+}
+#rail{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:64px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding:5px 0;
+  overflow-y:auto;
+}
+.tab{
+  border:0;
+  padding:10px 2px;
+  border-radius:15px 0 0 15px;
+  margin-left:12px;
+  background:#2457d6;
+  color:#fff;
+  font-size:11px;
+}
+.tab.on{margin-left:0;opacity:1}
+.emergencia{
+  margin:0 12px 10px;
+  padding:15px;
+  border:0;
+  border-radius:16px;
+  background:#c62828;
+  color:#fff;
+  font-size:21px;
+  font-weight:800;
+}
+.nota{padding:0 12px 6px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <h1>Habla</h1>
+      <div class="firma">Uriel C.L. Production</div>
+    </div>
+    <div class="controles">
+      <label><input type="checkbox" id="soloCortas"> Cortas</label>
+      <button id="temaBtn">Tema</button>
+      <button id="menosLetra">A-</button>
+      <button id="masLetra">A+</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <div id="pager"></div>
+    <nav id="rail"></nav>
+  </div>
+
+  <button class="emergencia" id="emergencia">EMERGENCIA 911</button>
+  <div class="nota" id="nota"></div>
+</div>
+
+<script>
+var CATS = [
+  {n:"Escribir", e:"✍️", libre:1},
+  {n:"Charla", e:"💬", f:[
+    {t:"Hola"},
+    {t:"¿Cómo estás?"},
+    {t:"Estoy bien, ¿y tú?"},
+    {t:"Por favor"},
+    {t:"De nada"},
+    {t:"Gracias"},
+    {t:"No entendí, repítelo"}
+  ]},
+  {n:"Comer", e:"🍽️", f:[
+    {t:"Tengo hambre"},
+    {t:"Tengo sed"},
+    {t:"Quiero agua"},
+    {t:"Está muy rico"},
+    {t:"Ya no quiero más"}
+  ]},
+  {n:"Ayuda", e:"🆘", f:[
+    {t:"¡Ayuda!"},
+    {t:"Necesito ayuda"},
+    {t:"Llame a una ambulancia"},
+    {t:"Me siento mal"}
+  ]}
+];
+
+var RECIENTES = [];
+try {
+  RECIENTES = JSON.parse(localStorage.getItem("habla_recientes") || "[]");
+} catch(e) {
+  RECIENTES = [];
+}
+
+function guardar(){
+  localStorage.setItem("habla_recientes", JSON.stringify(RECIENTES));
+}
+
+function hablar(texto){
+  texto = (texto || "").trim();
+  if (!texto) return;
+
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("nota").textContent = "No hay voz disponible.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(texto);
+  u.lang = "es-MX";
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function registrar(texto){
+  RECIENTES = [texto].concat(
+    RECIENTES.filter(function(x){ return x !== texto; })
+  ).slice(0,8);
+  guardar();
+}
+
+function decir(texto){
+  texto = (texto || "").trim();
+  if (!texto) return;
+  hablar(texto);
+  registrar(texto);
+}
+
+function botonFrase(texto){
+  var b = document.createElement("button");
+  b.className = "frase";
+  b.textContent = texto;
+  b.addEventListener("click", function(){
+    decir(texto);
+  });
+  return b;
+}
+var pager = document.getElementById("pager");
+var rail = document.getElementById("rail");
+var pages = [];
+var tabs = [];
+
+CATS.forEach(function(c, i){
+  var p = document.createElement("section");
+  p.className = "page";
+
+  var h2 = document.createElement("h2");
+  h2.textContent = c.e + " " + c.n;
+  p.appendChild(h2);
+
+  if (!c.libre){
+    var fila = document.createElement("div");
+    fila.className = "rapido";
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "Escribe y pulsa Decir";
+    inp.autocomplete = "off";
+
+    var bd = document.createElement("button");
+    bd.textContent = "Decir";
+    bd.addEventListener("click", function(){
+      decir(inp.value);
+    });
+
+    inp.addEventListener("keydown", function(e){
+      if (e.key === "Enter") decir(inp.value);
+    });
+
+    fila.appendChild(inp);
+    fila.appendChild(bd);
+    p.appendChild(fila);
+  }
+
+  var cont = document.createElement("div");
+  p.appendChild(cont);
+  pager.appendChild(p);
+  pages.push(cont);
+
+  if (c.libre){
+    cont.className = "libre";
+
+    var ta = document.createElement("textarea");
+    ta.placeholder = "Escribe lo que quieres decir";
+
+    var bt = document.createElement("button");
+    bt.className = "decir";
+    bt.textContent = "Decir en voz alta";
+    bt.addEventListener("click", function(){
+      decir(ta.value);
+    });
+
+    cont.appendChild(ta);
+    cont.appendChild(bt);
+  } else {
+    var lista = document.createElement("div");
+    lista.className = "lista";
+
+    c.f.forEach(function(f){
+      lista.appendChild(botonFrase(f.t));
+    });
+
+    cont.appendChild(lista);
+  }
+
+  var t = document.createElement("button");
+  t.className = "tab";
+  t.textContent = c.e + " " + c.n;
+  t.addEventListener("click", function(){
+    pager.scrollTo({
+      left: i * pager.clientWidth,
+      behavior: "smooth"
+    });
+  });
+
+  rail.appendChild(t);
+  tabs.push(t);
+});
+
+function marcar(){
+  var i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth));
+
+  tabs.forEach(function(t, k){
+    t.classList.toggle("on", k === i);
+  });
+}
+
+pager.addEventListener("scroll", function(){
+  clearTimeout(pager._t);
+  pager._t = setTimeout(marcar, 50);
+});
+
+document.getElementById("soloCortas").addEventListener("change", function(){
+  var solo = this.checked;
+
+  CATS.forEach(function(c, i){
+    if (c.libre) return;
+
+    var cont = pages[i];
+    cont.innerHTML = "";
+
+    var lista = document.createElement("div");
+    lista.className = "lista";
+
+    c.f.forEach(function(f){
+      if (solo && f.larga) return;
+      lista.appendChild(botonFrase(f.t));
+    });
+
+    cont.appendChild(lista);
+  });
+});
+
+document.getElementById("temaBtn").addEventListener("click", function(){
+  var actual = document.documentElement.getAttribute("data-theme");
+
+  if (actual === "dark") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+});
+
+document.getElementById("masLetra").addEventListener("click", function(){
+  var actual = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue("--fs")
+  ) || 20;
+
+  document.documentElement.style.setProperty("--fs", (actual + 2) + "px");
+});
+
+document.getElementById("menosLetra").addEventListener("click", function(){
+  var actual = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue("--fs")
+  ) || 20;
+
+  if (actual > 14) {
+    document.documentElement.style.setProperty("--fs", (actual - 2) + "px");
+  }
+});
+
+document.getElementById("emergencia").addEventListener("click", function(){
+  hablar("¡Ayuda! Necesito ayuda urgente. Por favor llamen al nueve uno uno.");
+
+  if (confirm("¿Deseas llamar al 911?")) {
+    window.location.href = "tel:911";
+  }
+});
+
+if (!("speechSynthesis" in window)) {
+  document.getElementById("nota").textContent =
+    "Este navegador no puede reproducir voz. Usa Chrome.";
+}
+
+marcar();
+</script>
+</body>
+</html>
+

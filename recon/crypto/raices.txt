@@ -1,0 +1,56 @@
+
+=== https://app-api.nft.crypto.com ===
+
+CODIGO:200 TIPO:text/html; charset=utf-8 TAM:0
+
+
+=== https://api.nft.crypto.com ===
+
+CODIGO:200 TIPO:text/html; charset=utf-8 TAM:0
+
+
+=== https://deriv-api.crypto.com ===
+ok-https
+CODIGO:200 TIPO:text/plain; charset=utf-8 TAM:8
+
+
+=== https://deriv-web-api.crypto.com ===
+ok-https
+CODIGO:200 TIPO:text/plain; charset=utf-8 TAM:8
+
+
+=== https://crypto-coin-info-api.crypto.com ===
+
+CODIGO:200 TIPO:text/html; charset=UTF-8 TAM:0
+
+
+=== https://crypto-i2c-core-api.crypto.com ===
+
+CODIGO:200 TIPO:text/html; charset=UTF-8 TAM:0
+
+
+=== https://chat.crypto.com ===
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy"
+    content="
+      connect-src
+        'self'
+        blob:
+        http://localhost:3000
+        https://api-iam.intercom.io
+        https://crypto.com
+        https://*.crypto.com
+        https://*.3ona.co
+        wss://*.crypto.com
+        wss://*.3ona.co
+        https://*.intercom.io
+        https://*.intercomcdn.io
+        https://*.intercomusercontent.com
+        https://*.i

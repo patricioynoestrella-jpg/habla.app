@@ -1,0 +1,77 @@
+
+ GET /api/stats/model-sessions/v1/studios/username/{studioUsername}/models-sessions
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= True {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/model-stats/v1/studios/username/{studioUsername}/models
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/earnings/paying-users
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-earnings
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query tipperUsernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['tp1_Kp9wQmXz4Lc7Vn2BdR8sTg', 'tp1_9dQz3XvNmT2KpLr7YsWb4A']
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query isAnonymous req= None {'type': 'boolean', 'example': False} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-peak-earnings-period
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-tippers
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query tipperUsernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['tp1_Kp9wQmXz4Lc7Vn2BdR8sTg', 'tp1_9dQz3XvNmT2KpLr7YsWb4A']
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-tokens-per-hour
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query isAnonymous req= None {'type': 'boolean', 'example': False} ej= 
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/tokens-history/v1/studios/username/{studioUsername}/models-transactions-history
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   query usernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['ProudRain', 'ModelStar']
+   query tipperUsernames req= None {'type': 'array', 'items': {'type': 'string'}} ej= ['tp1_Kp9wQmXz4Lc7Vn2BdR8sTg', 'tp1_9dQz3XvNmT2KpLr7YsWb4A']
+   query types req= None {'type': 'array', 'items': {'$ref': '#/components/schemas/TransactionType'}} ej= ['tip', 'privateShow', 'albumSale']
+   query createdAtFrom req= True {'type': 'string', 'format': 'date-time', 'example': '2024-07-01T00:00:00Z'} ej= 
+   query createdAtTo req= False {'type': 'string', 'format': 'date-time', 'example': '2024-07-31T23:59:59Z'} ej= 
+   query isAnonymous req= None {'type': 'boolean', 'example': False} ej= 
+   query limit req= None {'type': 'integer', 'default': 20} ej= 
+   query offset req= None {'type': 'integer', 'default': 0} ej= 
+
+ GET /api/stats/v2/studios/username/{studioUsername}/models/username/{modelUsername}
+   header API-Key req= True {'type': 'string', 'example': 'yoursecretstring'} ej= 
+   path studioUsername req= True {'type': 'string', 'example': 'Studiostar'} ej= 
+   path modelUsername req= True {'type': 'string', 'example': 'ProudRain'} ej= 
+   query periodType req= False {'type': 'string', 'enum': ['currentPayment', 'lastPayment', 'currentSession'], 'example': 'currentPayment'} ej= 
+   query periodStart req= False {'type': 'string', 'example': '2021-10-15 00:00:00'} ej= 
+   query periodEnd req= False {'type': 'string', 'example': '2021-10-15 23:59:59'} ej= 

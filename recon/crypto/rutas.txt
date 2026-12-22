@@ -1,0 +1,49 @@
+
+=== https://app-api.nft.crypto.com
+/graphql 400 18 text/html; charset=utf-8
+
+=== https://api.nft.crypto.com
+/graphql 400 18 text/html; charset=utf-8
+
+=== https://deriv-api.crypto.com
+/docs 200 8 text/plain; charset=utf-8
+/swagger 200 8 text/plain; charset=utf-8
+/swagger-ui.html 200 8 text/plain; charset=utf-8
+/swagger.json 200 8 text/plain; charset=utf-8
+/openapi.json 200 8 text/plain; charset=utf-8
+/api-docs 200 8 text/plain; charset=utf-8
+/v1 200 8 text/plain; charset=utf-8
+/v2 200 8 text/plain; charset=utf-8
+/api 200 8 text/plain; charset=utf-8
+/api/v1 200 8 text/plain; charset=utf-8
+/health 200 8 text/plain; charset=utf-8
+/healthz 200 8 text/plain; charset=utf-8
+/version 200 8 text/plain; charset=utf-8
+/.well-known/openapi.json 200 8 text/plain; charset=utf-8
+/graphql 200 8 text/plain; charset=utf-8
+/actuator/health 200 8 text/plain; charset=utf-8
+
+=== https://deriv-web-api.crypto.com
+/docs 200 8 text/plain; charset=utf-8
+/swagger 200 8 text/plain; charset=utf-8
+/swagger-ui.html 200 8 text/plain; charset=utf-8
+/swagger.json 200 8 text/plain; charset=utf-8
+/openapi.json 200 8 text/plain; charset=utf-8
+/api-docs 200 8 text/plain; charset=utf-8
+/v1 200 8 text/plain; charset=utf-8
+/v2 200 8 text/plain; charset=utf-8
+/api 200 8 text/plain; charset=utf-8
+/api/v1 200 8 text/plain; charset=utf-8
+/health 200 8 text/plain; charset=utf-8
+/healthz 200 8 text/plain; charset=utf-8
+/version 200 8 text/plain; charset=utf-8
+/.well-known/openapi.json 200 8 text/plain; charset=utf-8
+/graphql 200 8 text/plain; charset=utf-8
+/actuator/health 200 8 text/plain; charset=utf-8
+
+=== https://crypto-coin-info-api.crypto.com
+/openapi.json 000 0 
+
+=== https://crypto-i2c-core-api.crypto.com
+/api 000 0 
+/graphql 000 0 
