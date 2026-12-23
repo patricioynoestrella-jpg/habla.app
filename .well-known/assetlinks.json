@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.patricioynoestrella_jpg.twa",
+        "sha256_cert_fingerprints": ["2E:1A:18:47:B3:AA:A3:33:DA:7B:7B:73:07:B7:57:58:FD:27:F5:08:6E:D1:34:85:F6:0B:14:DF:C7:1F:08:C1"]
+      }
+    }]
