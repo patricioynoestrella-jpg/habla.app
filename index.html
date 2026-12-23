@@ -1,155 +1,335 @@
+html
 <!DOCTYPE html>
 <html lang="es-MX">
 <head>
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#2457d6">
 <meta charset="utf-8">
-<title>Habla</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2457d6">
+<title>Habla - Uriel C.L. Production</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101319">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root {
+  --bg: #f4f5f8;
+  --text: #1b1f24;
+  --muted: #5b6570;
+  --card: #ffffff;
+  --btn-bg: #e8eefc;
+  --btn-text: #0f172a;
+  --primary: #2457d6;
+  --border: #d9dee5;
+  --fs: 20px;
+}
+:root[data-theme="dark"] {
+  --bg: #101319;
+  --text: #eef1f5;
+  --muted: #9aa5b1;
+  --card: #1b2028;
+  --btn-bg: #1e2636;
+  --btn-text: #f1f5f9;
+  --primary: #3b82f6;
+  --border: #2d3541;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  overscroll-behavior: none;
+}
+#app { height: 100dvh; display: flex; flex-direction: column; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  gap: 6px;
+}
+h1 { margin: 0; font-size: 19px; letter-spacing: -0.5px; }
+.firma { font-size: 10px; color: var(--muted); }
+.controles { display: flex; gap: 5px; align-items: center; font-size: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.controles button {
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chk-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--btn-bg);
+  padding: 6px 7px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  padding: 7px 10px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.q-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 2px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+}
+.q-si { background: #16a34a; }
+.q-no { background: #dc2626; }
+.q-gra { background: #2563eb; }
+.q-esp { background: #d97706; }
+.q-tim { background: #7c3aed; }
+
+#stage { position: relative; flex: 1; min-height: 0; }
+#pager {
+  height: 100%;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+#pager::-webkit-scrollbar { display: none; }
+.page {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  overflow-y: auto;
+  padding: 10px 76px 30px 12px;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+.page h2 { font-size: 21px; margin: 0; }
+.btn-add {
+  background: #16a34a;
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rapido { display: flex; gap: 6px; margin-bottom: 12px; }
+.rapido input {
+  flex: 1;
+  font-size: 16px;
+  padding: 11px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  min-width: 0;
+}
+.rapido button {
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lista { display: grid; gap: 9px; }
+.frase-row {
+  display: flex;
+  align-items: stretch;
+  background: var(--btn-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.frase {
+  flex: 1;
+  text-align: left;
+  font-size: var(--fs);
+  padding: 13px 14px;
+  min-height: 58px;
+  border: 0;
+  background: transparent;
+  color: var(--btn-text);
+  line-height: 1.3;
+  cursor: pointer;
+}
+.frase:active { opacity: 0.7; }
+.frase-icon {
+  width: 44px;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: rgba(0,0,0,0.04);
+  color: var(--text);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.libre textarea, .ficha input, .ficha textarea {
+  width: 100%;
+  font-size: var(--fs);
+  padding: 13px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+}
+.libre textarea { min-height: 130px; resize: none; }
+.libre-btns { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.decir {
+  font-size: 18px;
+  font-weight: 700;
+  padding: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+}
+.btn-sec {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 14px 6px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+.respuesta-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--border);
+}
+.respuesta-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--muted); }
+
+.ficha { display: grid; gap: 10px; }
+.ficha label { font-size: 13px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+.ficha input, .ficha textarea { font-size: 16px; }
+
+#rail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 0;
+  overflow-y: auto;
+  background: linear-gradient(to left, var(--bg) 80%, transparent);
+}
+.tab {
+  border: 0;
+  padding: 8px 4px;
+  border-radius: 14px 0 0 14px;
+  margin-left: 10px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-right: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.tab.on {
+  margin-left: 0;
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  font-weight: 800;
+}
+
+.bottom-bar {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px;
+  margin: 4px 12px 10px;
+}
+.btn-stop {
+  padding: 13px 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.emergencia {
+  padding: 13px;
+  border: 0;
+  border-radius: 14px;
+  background: #c62828;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+.nota { padding: 0 12px 2px; color: #ef4444; font-size: 12px; font-weight: 600; text-align: center; min-height: 16px; }
+.vacio { color: var(--muted); text-align: center; padding: 24px 12px; font-size: 15px; }
+
+#giantModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  color: #facc15;
+  z-index: 9999;
+  padding: 24px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#giantText {
+  font-size: clamp(30px, 8vw, 54px);
+  font-weight: 900;
+  line-height: 1.25;
+  word-break: break-word;
+  white-space: pre-line;
+}
+#giantClose {
+  margin-top: 32px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 2px solid #facc15;
+  background: transparent;
+  color: #facc15;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<style>
-:root{
-  --bg:#f4f5f8;
-  --text:#1b1f24;
-  --muted:#5b6570;
-  --card:#ffffff;
-  --border:#d9dee5;
-  --fs:20px;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#101319;
-    --text:#eef1f5;
-    --muted:#9aa5b1;
-    --card:#1b2028;
-    --border:#2d3541;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#101319;
-  --text:#eef1f5;
-  --muted:#9aa5b1;
-  --card:#1b2028;
-  --border:#2d3541;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:system-ui,sans-serif;
-}
-#app{height:100vh;display:flex;flex-direction:column}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:10px 12px;
-}
-h1{margin:0;font-size:20px}
-.firma{font-size:11px;color:var(--muted)}
-.controles{display:flex;gap:8px;align-items:center;font-size:14px}
-button{font-family:inherit}
-#stage{position:relative;flex:1;min-height:0}
-#pager{
-  height:100%;
-  display:flex;
-  overflow-x:auto;
-  scroll-snap-type:x mandatory;
-}
-.page{
-  flex:0 0 100%;
-  scroll-snap-align:start;
-  overflow-y:auto;
-  padding:4px 72px 30px 12px;
-}
-.page h2{font-size:23px;margin:4px 0 10px}
-.lista{display:grid;gap:9px}
-.frase{
-  width:100%;
-  text-align:left;
-  font-size:var(--fs);
-  padding:16px;
-  min-height:66px;
-  border-radius:15px;
-  border:0;
-  background:#e8eefc;
-  color:#111;
-}
-.rapido{display:flex;gap:8px;margin-bottom:12px}
-.rapido input{
-  flex:1;
-  font-size:18px;
-  padding:13px;
-  border-radius:13px;
-  border:2px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-}
-.rapido button{
-  padding:0 16px;
-  border:0;
-  border-radius:13px;
-  background:#2457d6;
-  color:#fff;
-  font-size:18px;
-}
-.libre textarea{
-  width:100%;
-  min-height:150px;
-  font-size:var(--fs);
-  padding:13px;
-  border-radius:15px;
-  border:2px solid var(--border);
-  background:var(--card);
-  color:var(--text);
-}
-.decir{
-  margin-top:10px;
-  width:100%;
-  font-size:22px;
-  padding:17px;
-  border:0;
-  border-radius:15px;
-  background:#2457d6;
-  color:#fff;
-}
-#rail{
-  position:absolute;
-  top:0;
-  right:0;
-  bottom:0;
-  width:64px;
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  padding:5px 0;
-  overflow-y:auto;
-}
-.tab{
-  border:0;
-  padding:10px 2px;
-  border-radius:15px 0 0 15px;
-  margin-left:12px;
-  background:#2457d6;
-  color:#fff;
-  font-size:11px;
-}
-.tab.on{margin-left:0;opacity:1}
-.emergencia{
-  margin:0 12px 10px;
-  padding:15px;
-  border:0;
-  border-radius:16px;
-  background:#c62828;
-  color:#fff;
-  font-size:21px;
-  font-weight:800;
-}
-.nota{padding:0 12px 6px;color:var(--muted);font-size:13px}
-</style>
 </head>
 <body>
 <div id="app">
@@ -159,268 +339,518 @@ button{font-family:inherit}
       <div class="firma">Uriel C.L. Production</div>
     </div>
     <div class="controles">
-      <label><input type="checkbox" id="soloCortas"> Cortas</label>
-      <button id="temaBtn">Tema</button>
-      <button id="menosLetra">A-</button>
-      <button id="masLetra">A+</button>
+      <label class="chk-label"><input type="checkbox" id="soloCortas"> Cortas</label>
+      <button id="velBtn" aria-label="Velocidad de voz" title="Velocidad de voz">Normal</button>
+      <button id="temaBtn" aria-label="Cambiar tema">🌓</button>
+      <button id="menosLetra" aria-label="Reducir letra">A-</button>
+      <button id="masLetra" aria-label="Aumentar letra">A+</button>
     </div>
   </header>
+
+  <div class="quick-bar">
+    <button class="q-btn q-si" onclick="decir('Sí')">SÍ</button>
+    <button class="q-btn q-no" onclick="decir('No')">NO</button>
+    <button class="q-btn q-gra" onclick="decir('Muchas gracias')">GRACIAS</button>
+    <button class="q-btn q-esp" onclick="decir('Un momento por favor, estoy escribiendo')">ESPERE</button>
+    <button class="q-btn q-tim" onclick="sonarTimbre()">🔔 AVISO</button>
+  </div>
 
   <div id="stage">
     <div id="pager"></div>
     <nav id="rail"></nav>
   </div>
 
-  <button class="emergencia" id="emergencia">EMERGENCIA 911</button>
   <div class="nota" id="nota"></div>
+  <div class="bottom-bar">
+    <button class="btn-stop" id="callarBtn">🔇 CALLAR</button>
+    <button class="emergencia" id="emergencia">🚨 EMERGENCIA</button>
+  </div>
+</div>
+
+<div id="giantModal" onclick="cerrarGigante()">
+  <div id="giantText"></div>
+  <button id="giantClose">Toca la pantalla para cerrar</button>
 </div>
 
 <script>
-var CATS = [
-  {n:"Escribir", e:"✍️", libre:1},
-  {n:"Charla", e:"💬", f:[
-    {t:"Hola"},
-    {t:"¿Cómo estás?"},
-    {t:"Estoy bien, ¿y tú?"},
-    {t:"Por favor"},
-    {t:"De nada"},
-    {t:"Gracias"},
-    {t:"No entendí, repítelo"}
+var DEFAULT_CATS = [
+  { id: "aviso", n: "Aviso", e: "📢", f: [
+    { t: "Hola, soy una persona muda. Uso esta aplicación para comunicarme, por favor escuche o lea mi pantalla.", larga: true },
+    { t: "No puedo hablar, pero sí puedo escuchar perfectamente.", larga: true },
+    { t: "Un momento por favor, estoy escribiendo mi respuesta.", larga: true },
+    { t: "¿Me lo puede repetir más despacio, por favor?" },
+    { t: "¿Me lo puede escribir aquí en mi teléfono, por favor?", larga: true },
+    { t: "No entendí" },
+    { t: "Perdón, no quise ser grosero, es que no puedo hablar.", larga: true }
   ]},
-  {n:"Comer", e:"🍽️", f:[
-    {t:"Tengo hambre"},
-    {t:"Tengo sed"},
-    {t:"Quiero agua"},
-    {t:"Está muy rico"},
-    {t:"Ya no quiero más"}
+  { id: "escribir", n: "Escribir", e: "✍️", libre: true },
+  { id: "favoritos", n: "Favoritos", e: "⭐", favs: true },
+  { id: "recientes", n: "Recientes", e: "🕒", recientes: true },
+  { id: "charla", n: "Charla", e: "💬", f: [
+    { t: "Hola, buenos días" },
+    { t: "Buenas tardes" },
+    { t: "¿Cómo estás?" },
+    { t: "Estoy bien, ¿y tú?" },
+    { t: "Por favor" },
+    { t: "De nada" },
+    { t: "Estoy de acuerdo" },
+    { t: "¿Podemos platicar por mensajes?", larga: true }
   ]},
-  {n:"Ayuda", e:"🆘", f:[
-    {t:"¡Ayuda!"},
-    {t:"Necesito ayuda"},
-    {t:"Llame a una ambulancia"},
-    {t:"Me siento mal"}
-  ]}
+  { id: "tienda", n: "Tienda", e: "🛒", f: [
+    { t: "Disculpe, ¿en qué pasillo encuentro este producto?", larga: true },
+Usa el código con precaución.
+{ t: "¿Cuánto cuesta esto?" },
+{ t: "Voy a pagar en efectivo" },
+{ t: "Voy a pagar con tarjeta" },
+{ t: "No necesito bolsa, gracias" },
+{ t: "¿Me da mi ticket, por favor?" }
+]},
+{ id: "farmacia", n: "Farmacia", e: "💊", f: [
+{ t: "Vengo a surtir esta receta" },
+{ t: "¿Tiene medicamento genérico o similar?", larga: true },
+{ t: "Necesito algo para el dolor de cabeza", larga: true },
+{ t: "Necesito algo para el dolor de estómago", larga: true },
+{ t: "¿Me puede anotar en la caja cada cuándo se toma?", larga: true }
+]},
+{ id: "doctor", n: "Doctor", e: "🩺", f: [
+{ t: "Hola, tengo cita médica" },
+{ t: "No puedo hablar, pero sí escucho bien. Aquí está mi identificación.", larga: true },
+{ t: "Me duele mucho aquí" },
+{ t: "Tengo fiebre y malestar desde ayer", larga: true },
+{ t: "Soy alérgico a algunos medicamentos", larga: true }
+]},
+{ id: "banco", n: "Banco", e: "🏦", f: [
+{ t: "Vengo a hacer un depósito" },
+{ t: "Quiero retirar dinero en ventanilla", larga: true },
+{ t: "Vengo a pagar este recibo" },
+{ t: "¿Me puede ayudar a usar el cajero, por favor?", larga: true }
+]},
+{ id: "calle", n: "Calle", e: "🚌", f: [
+{ t: "Disculpe, ¿este camión pasa por el centro?", larga: true },
+{ t: "¿Cuánto es el pasaje?" },
+{ t: "Bajan en la próxima parada, por favor", larga: true },
+{ t: "Disculpe, ¿me puede indicar cómo llegar a esta dirección?", larga: true },
+{ t: "Estoy perdido, ¿me puede orientar?", larga: true }
+]},
+{ id: "comida", n: "Comida", e: "🌮", f: [
+{ t: "Me da la carta o el menú, por favor", larga: true },
+{ t: "Para comer aquí, por favor" },
+{ t: "Para llevar, por favor" },
+{ t: "Sin picante, por favor" },
+{ t: "La cuenta, por favor" }
+]},
+{ id: "ficha", n: "Mis Datos", e: "🪪", ficha: true }
 ];
-
-var RECIENTES = [];
+function cargarJSON(clave, defecto) {
 try {
-  RECIENTES = JSON.parse(localStorage.getItem("habla_recientes") || "[]");
-} catch(e) {
-  RECIENTES = [];
+var val = localStorage.getItem(clave);
+return val ? JSON.parse(val) : defecto;
+} catch (e) {
+return defecto;
 }
-
-function guardar(){
-  localStorage.setItem("habla_recientes", JSON.stringify(RECIENTES));
 }
-
-function hablar(texto){
-  texto = (texto || "").trim();
-  if (!texto) return;
-
-  if (!("speechSynthesis" in window)) {
-    document.getElementById("nota").textContent = "No hay voz disponible.";
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-  var u = new SpeechSynthesisUtterance(texto);
-  u.lang = "es-MX";
-  u.rate = 0.95;
-  window.speechSynthesis.speak(u);
+var STATE = {
+cats: cargarJSON("habla_cats_v2", DEFAULT_CATS),
+recientes: cargarJSON("habla_rec_v2", []),
+favoritos: cargarJSON("habla_fav_v2", []),
+ficha: cargarJSON("habla_ficha_v2", {
+nombre: "",
+sangre: "",
+alergias: "",
+contacto: "",
+notas: "Soy una persona muda. En caso de emergencia por favor comuníquese con mi contacto."
+}),
+fs: parseInt(localStorage.getItem("habla_fs_v2"), 10) || 20,
+theme: localStorage.getItem("habla_theme_v2") || "light",
+cortas: localStorage.getItem("habla_cortas_v2") === "true",
+rate: parseFloat(localStorage.getItem("habla_rate_v2")) || 0.96,
+activeIdx: 0
+};
+function guardarEstado() {
+try {
+localStorage.setItem("habla_cats_v2", JSON.stringify(STATE.cats));
+localStorage.setItem("habla_rec_v2", JSON.stringify(STATE.recientes));
+localStorage.setItem("habla_fav_v2", JSON.stringify(STATE.favoritos));
+localStorage.setItem("habla_ficha_v2", JSON.stringify(STATE.ficha));
+localStorage.setItem("habla_fs_v2", STATE.fs);
+localStorage.setItem("habla_theme_v2", STATE.theme);
+localStorage.setItem("habla_cortas_v2", STATE.cortas);
+localStorage.setItem("habla_rate_v2", STATE.rate);
+} catch (e) {}
 }
-
-function registrar(texto){
-  RECIENTES = [texto].concat(
-    RECIENTES.filter(function(x){ return x !== texto; })
-  ).slice(0,8);
-  guardar();
+function sonarTimbre() {
+try {
+var AudioCtx = window.AudioContext || window.webkitAudioContext;
+var ctx = new AudioCtx();
+var osc = ctx.createOscillator();
+var gain = ctx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(880, ctx.currentTime);
+osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.15);
+gain.gain.setValueAtTime(0.35, ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime + 0.55);
+} catch (e) {
+decir("Disculpe, atención por favor", false);
 }
-
-function decir(texto){
-  texto = (texto || "").trim();
-  if (!texto) return;
-  hablar(texto);
-  registrar(texto);
 }
-
-function botonFrase(texto){
-  var b = document.createElement("button");
-  b.className = "frase";
-  b.textContent = texto;
-  b.addEventListener("click", function(){
-    decir(texto);
-  });
-  return b;
+var vozSeleccionada = null;
+function cargarVoces() {
+if (!("speechSynthesis" in window)) {
+document.getElementById("nota").textContent = "Este navegador no soporta voz. Usa 📺 para mostrar texto.";
+return;
 }
+var voces = window.speechSynthesis.getVoices();
+vozSeleccionada = voces.find(function(v) { return v.lang === "es-MX"; }) ||
+voces.find(function(v) { return v.lang.indexOf("es") === 0; }) ||
+null;
+}
+if ("speechSynthesis" in window) {
+window.speechSynthesis.onvoiceschanged = cargarVoces;
+cargarVoces();
+}
+function decir(texto, guardarHistorial) {
+if (guardarHistorial === undefined) guardarHistorial = true;
+texto = (texto || "").trim();
+if (!texto) return;
+if (guardarHistorial) {
+STATE.recientes = STATE.recientes.filter(function(item) { return item !== texto; });
+STATE.recientes.unshift(texto);
+if (STATE.recientes.length > 15) STATE.recientes.pop();
+guardarEstado();
+if (STATE.cats[STATE.activeIdx] && STATE.cats[STATE.activeIdx].recientes) {
+render();
+}
+}
+if (!("speechSynthesis" in window)) {
+abrirGigante(texto);
+return;
+}
+window.speechSynthesis.cancel();
+var u = new SpeechSynthesisUtterance(texto);
+u.lang = "es-MX";
+if (vozSeleccionada) u.voice = vozSeleccionada;
+u.rate = STATE.rate;
+u.pitch = 1.0;
+window.speechSynthesis.speak(u);
+}
+function abrirGigante(texto) {
+texto = (texto || "").trim();
+if (!texto) return;
+document.getElementById("giantText").textContent = texto;
+document.getElementById("giantModal").style.display = "flex";
+}
+function cerrarGigante() {
+document.getElementById("giantModal").style.display = "none";
+}
+function toggleFavorito(texto) {
+var idx = STATE.favoritos.indexOf(texto);
+if (idx === -1) {
+STATE.favoritos.unshift(texto);
+} else {
+STATE.favoritos.splice(idx, 1);
+}
+guardarEstado();
+render();
+document.getElementById("pager").children[STATE.activeIdx].scrollIntoView();
+}
+function render() {
 var pager = document.getElementById("pager");
 var rail = document.getElementById("rail");
-var pages = [];
-var tabs = [];
-
-CATS.forEach(function(c, i){
-  var p = document.createElement("section");
-  p.className = "page";
-
-  var h2 = document.createElement("h2");
-  h2.textContent = c.e + " " + c.n;
-  p.appendChild(h2);
-
-  if (!c.libre){
-    var fila = document.createElement("div");
-    fila.className = "rapido";
-
-    var inp = document.createElement("input");
-    inp.type = "text";
-    inp.placeholder = "Escribe y pulsa Decir";
-    inp.autocomplete = "off";
-
-    var bd = document.createElement("button");
-    bd.textContent = "Decir";
-    bd.addEventListener("click", function(){
-      decir(inp.value);
-    });
-
-    inp.addEventListener("keydown", function(e){
-      if (e.key === "Enter") decir(inp.value);
-    });
-
-    fila.appendChild(inp);
-    fila.appendChild(bd);
-    p.appendChild(fila);
-  }
-
-  var cont = document.createElement("div");
-  p.appendChild(cont);
-  pager.appendChild(p);
-  pages.push(cont);
-
-  if (c.libre){
-    cont.className = "libre";
-
-    var ta = document.createElement("textarea");
-    ta.placeholder = "Escribe lo que quieres decir";
-
-    var bt = document.createElement("button");
-    bt.className = "decir";
-    bt.textContent = "Decir en voz alta";
-    bt.addEventListener("click", function(){
-      decir(ta.value);
-    });
-
-    cont.appendChild(ta);
-    cont.appendChild(bt);
-  } else {
-    var lista = document.createElement("div");
-    lista.className = "lista";
-
-    c.f.forEach(function(f){
-      lista.appendChild(botonFrase(f.t));
-    });
-
-    cont.appendChild(lista);
-  }
-
-  var t = document.createElement("button");
-  t.className = "tab";
-  t.textContent = c.e + " " + c.n;
-  t.addEventListener("click", function(){
-    pager.scrollTo({
-      left: i * pager.clientWidth,
-      behavior: "smooth"
-    });
-  });
-
-  rail.appendChild(t);
-  tabs.push(t);
-});
-
-function marcar(){
-  var i = Math.round(pager.scrollLeft / Math.max(1, pager.clientWidth));
-
-  tabs.forEach(function(t, k){
-    t.classList.toggle("on", k === i);
-  });
+pager.innerHTML = "";
+rail.innerHTML = "";
+STATE.cats.forEach(function(cat, idx) {
+var tab = document.createElement("button");
+tab.className = "tab" + (idx === STATE.activeIdx ? " on" : "");
+tab.textContent = cat.e + " " + cat.n;
+tab.onclick = function() {
+STATE.activeIdx = idx;
+pager.children[idx].scrollIntoView({ behavior: "smooth" });
+actualizarTabs();
+};
+rail.appendChild(tab);
+var page = document.createElement("section");
+page.className = "page";
+var pageHeader = document.createElement("div");
+pageHeader.className = "page-header";
+var h2 = document.createElement("h2");
+h2.textContent = cat.e + " " + cat.n;
+pageHeader.appendChild(h2);
+if (!cat.libre && !cat.recientes && !cat.favs && !cat.ficha) {
+var btnAdd = document.createElement("button");
+btnAdd.className = "btn-add";
+btnAdd.textContent = "+ Frase";
+btnAdd.onclick = function() { agregarFrase(idx); };
+pageHeader.appendChild(btnAdd);
 }
-
-pager.addEventListener("scroll", function(){
-  clearTimeout(pager._t);
-  pager._t = setTimeout(marcar, 50);
-});
-
-document.getElementById("soloCortas").addEventListener("change", function(){
-  var solo = this.checked;
-
-  CATS.forEach(function(c, i){
-    if (c.libre) return;
-
-    var cont = pages[i];
-    cont.innerHTML = "";
-
-    var lista = document.createElement("div");
-    lista.className = "lista";
-
-    c.f.forEach(function(f){
-      if (solo && f.larga) return;
-      lista.appendChild(botonFrase(f.t));
-    });
-
-    cont.appendChild(lista);
-  });
-});
-
-document.getElementById("temaBtn").addEventListener("click", function(){
-  var actual = document.documentElement.getAttribute("data-theme");
-
-  if (actual === "dark") {
-    document.documentElement.removeAttribute("data-theme");
-  } else {
-    document.documentElement.setAttribute("data-theme", "dark");
-  }
-});
-
-document.getElementById("masLetra").addEventListener("click", function(){
-  var actual = parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue("--fs")
-  ) || 20;
-
-  document.documentElement.style.setProperty("--fs", (actual + 2) + "px");
-});
-
-document.getElementById("menosLetra").addEventListener("click", function(){
-  var actual = parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue("--fs")
-  ) || 20;
-
-  if (actual > 14) {
-    document.documentElement.style.setProperty("--fs", (actual - 2) + "px");
-  }
-});
-
-document.getElementById("emergencia").addEventListener("click", function(){
-  hablar("¡Ayuda! Necesito ayuda urgente. Por favor llamen al nueve uno uno.");
-
-  if (confirm("¿Deseas llamar al 911?")) {
-    window.location.href = "tel:911";
-  }
-});
-
-if (!("speechSynthesis" in window)) {
-  document.getElementById("nota").textContent =
-    "Este navegador no puede reproducir voz. Usa Chrome.";
+page.appendChild(pageHeader);
+if (cat.libre) {
+var libreDiv = document.createElement("div");
+libreDiv.className = "libre";
+var ta = document.createElement("textarea");
+ta.id = "txtLibre";
+ta.placeholder = "Escribe aquí lo que quieres decir...";
+libreDiv.appendChild(ta);
+var btnsDiv = document.createElement("div");
+btnsDiv.className = "libre-btns";
+var bDecir = document.createElement("button");
+bDecir.className = "decir";
+bDecir.textContent = "🔊 DECIR";
+bDecir.onclick = function() { decir(ta.value); };
+var bVer = document.createElement("button");
+bVer.className = "btn-sec";
+bVer.textContent = "📺 VER";
+bVer.onclick = function() { abrirGigante(ta.value); };
+var bDel = document.createElement("button");
+bDel.className = "btn-sec";
+bDel.textContent = "🗑️ BORRAR";
+bDel.onclick = function() { ta.value = ""; ta.focus(); };
+btnsDiv.appendChild(bDecir);
+btnsDiv.appendChild(bVer);
+btnsDiv.appendChild(bDel);
+libreDiv.appendChild(btnsDiv);
+var respBox = document.createElement("div");
+respBox.className = "respuesta-box";
+var respTitle = document.createElement("h3");
+respTitle.textContent = "✍️ Si no te entiendo, escríbeme tu respuesta aquí:";
+respBox.appendChild(respTitle);
+var taResp = document.createElement("textarea");
+taResp.style.minHeight = "95px";
+taResp.placeholder = "Espacio para que la otra persona escriba...";
+respBox.appendChild(taResp);
+var bLimpiarResp = document.createElement("button");
+bLimpiarResp.className = "btn-sec";
+bLimpiarResp.style.width = "100%";
+bLimpiarResp.style.marginTop = "8px";
+bLimpiarResp.textContent = "Limpiar respuesta";
+bLimpiarResp.onclick = function() { taResp.value = ""; };
+respBox.appendChild(bLimpiarResp);
+libreDiv.appendChild(respBox);
+page.appendChild(libreDiv);
 }
-
-marcar();
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js");
+else if (cat.favs) {
+var listaFav = document.createElement("div");
+listaFav.className = "lista";
+if (STATE.favoritos.length === 0) {
+var vacioF = document.createElement("div");
+vacioF.className = "vacio";
+vacioF.textContent = "Toca la estrella ☆ en cualquier frase para guardarla aquí.";
+listaFav.appendChild(vacioF);
+} else {
+STATE.favoritos.forEach(function(txt) {
+listaFav.appendChild(crearFilaFrase(txt, null, null, false));
+});
 }
-
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js");
+page.appendChild(listaFav);
 }
-</script>
-</body>
-</html>
+else if (cat.recientes) {
+var listaRec = document.createElement("div");
+listaRec.className = "lista";
+if (STATE.recientes.length === 0) {
+var vacioR = document.createElement("div");
+vacioR.className = "vacio";
+vacioR.textContent = "Aún no has dicho ninguna frase.";
+listaRec.appendChild(vacioR);
+} else {
+STATE.recientes.forEach(function(txt) {
+listaRec.appendChild(crearFilaFrase(txt, null, null, false));
+});
+}
+page.appendChild(listaRec);
+}
+else if (cat.ficha) {
+var fichaDiv = document.createElement("div");
+fichaDiv.className = "ficha";
+function crearCampo(labelTxt, key, placeholder, esArea) {
+var wrap = document.createElement("div");
+var lbl = document.createElement("label");
+lbl.textContent = labelTxt;
+wrap.appendChild(lbl);
+var el = document.createElement(esArea ? "textarea" : "input");
+if (!esArea) el.type = "text";
+el.placeholder = placeholder;
+el.value = STATE.ficha[key] || "";
+el.oninput = function() {
+STATE.ficha[key] = el.value;
+guardarEstado();
+};
+wrap.appendChild(el);
+return wrap;
+}
+fichaDiv.appendChild(crearCampo("Mi nombre completo:", "nombre", "Ej. Juan Pérez", false));
+fichaDiv.appendChild(crearCampo("Tipo de sangre:", "sangre", "Ej. O+", false));
+fichaDiv.appendChild(crearCampo("Alergias o enfermedades:", "alergias", "Ej. Penicilina / Ninguna", false));
+fichaDiv.appendChild(crearCampo("Teléfono de familiar / emergencia:", "contacto", "Ej. Mamá: 55 1234 5678", false));
+fichaDiv.appendChild(crearCampo("Nota médica:", "notas", "Información importante...", true));
+var btnMostrarFicha = document.createElement("button");
+btnMostrarFicha.className = "decir";
+btnMostrarFicha.textContent = "📺 MOSTRAR TARJETA EN PANTALLA GIGANTE";
+btnMostrarFicha.onclick = function() {
+var resumen = "IDENTIFICACIÓN / EMERGENCIA\n" +
+(STATE.ficha.nombre ? "Nombre: " + STATE.ficha.nombre + "\n" : "") +
+(STATE.ficha.sangre ? "Sangre: " + STATE.ficha.sangre + "\n" : "") +
+(STATE.ficha.alergias ? "Alergias: " + STATE.ficha.alergias + "\n" : "") +
+(STATE.ficha.contacto ? "Contacto: " + STATE.ficha.contacto + "\n" : "") +
+(STATE.ficha.notas || "");
+abrirGigante(resumen);
+};
+fichaDiv.appendChild(btnMostrarFicha);
+page.appendChild(fichaDiv);
+}
+else {
+var rap = document.createElement("div");
+rap.className = "rapido";
+var inp = document.createElement("input");
+inp.type = "text";
+inp.placeholder = "Escribe rápido y di...";
+inp.onkeydown = function(ev) {
+if (ev.key === "Enter") {
+decir(inp.value);
+inp.value = "";
+}
+};
+var btnRap = document.createElement("button");
+btnRap.textContent = "🔊";
+btnRap.onclick = function() {
+decir(inp.value);
+inp.value = "";
+};
+rap.appendChild(inp);
+rap.appendChild(btnRap);
+page.appendChild(rap);
+var lista = document.createElement("div");
+lista.className = "lista";
+var frases = cat.f || [];
+frases.forEach(function(item, fIdx) {
+if (STATE.cortas && item.larga) return;
+lista.appendChild(crearFilaFrase(item.t, idx, fIdx, item.custom));
+});
+page.appendChild(lista);
+}
+pager.appendChild(page);
+});
+}
+function crearFilaFrase(texto, catIdx, fIdx, esCustom) {
+var row = document.createElement("div");
+row.className = "frase-row";
+var btnVoz = document.createElement("button");
+btnVoz.className = "frase";
+btnVoz.textContent = texto;
+btnVoz.onclick = function() { decir(texto); };
+row.appendChild(btnVoz);
+var esFav = STATE.favoritos.indexOf(texto) !== -1;
+var btnFav = document.createElement("button");
+btnFav.className = "frase-icon";
+btnFav.title = "Guardar en favoritos";
+btnFav.textContent = esFav ? "⭐" : "☆";
+btnFav.onclick = function() { toggleFavorito(texto); };
+row.appendChild(btnFav);
+var btnGigante = document.createElement("button");
+btnGigante.className = "frase-icon";
+btnGigante.title = "Mostrar en pantalla gigante";
+btnGigante.textContent = "📺";
+btnGigante.onclick = function() { abrirGigante(texto); };
+row.appendChild(btnGigante);
+if (esCustom && catIdx !== null) {
+var btnDel = document.createElement("button");
+btnDel.className = "frase-icon";
+btnDel.title = "Eliminar frase";
+btnDel.textContent = "🗑️";
+btnDel.onclick = function() {
+if (confirm("¿Eliminar esta frase personalizada?")) {
+STATE.cats[catIdx].f.splice(fIdx, 1);
+guardarEstado();
+render();
+document.getElementById("pager").children[catIdx].scrollIntoView();
+}
+};
+row.appendChild(btnDel);
+}
+return row;
+}
+function agregarFrase(catIdx) {
+var nueva = prompt("Escribe la nueva frase para " + STATE.cats[catIdx].n + ":");
+if (!nueva || !nueva.trim()) return;
+nueva = nueva.trim();
+STATE.cats[catIdx].f.unshift({ t: nueva, larga: nueva.length > 42, custom: true });
+guardarEstado();
+render();
+document.getElementById("pager").children[catIdx].scrollIntoView();
+}
+function actualizarTabs() {
+var tabs = document.querySelectorAll("#rail .tab");
+tabs.forEach(function(t, i) {
+t.classList.toggle("on", i === STATE.activeIdx);
+});
+}
+function actualizarBotonVelocidad() {
+var btn = document.getElementById("velBtn");
+if (STATE.rate < 0.85) btn.textContent = "🐢 Lenta";
+else if (STATE.rate > 1.05) btn.textContent = "🐇 Rápida";
+else btn.textContent = "Normal";
+}
+document.getElementById("pager").addEventListener("scroll", function() {
+var pager = this;
+if (!pager.clientWidth) return;
+var idx = Math.round(pager.scrollLeft / pager.clientWidth);
+if (idx !== STATE.activeIdx && idx >= 0 && idx < STATE.cats.length) {
+STATE.activeIdx = idx;
+actualizarTabs();
+if (STATE.cats[idx].recientes || STATE.cats[idx].favs) render();
+}
+});
+document.getElementById("velBtn").onclick = function() {
+if (STATE.rate === 0.96) STATE.rate = 0.78;
+else if (STATE.rate === 0.78) STATE.rate = 1.15;
+else STATE.rate = 0.96;
+actualizarBotonVelocidad();
+guardarEstado();
+decir("Prueba de velocidad de voz", false);
+};
+document.getElementById("temaBtn").onclick = function() {
+STATE.theme = STATE.theme === "dark" ? "light" : "dark";
+document.documentElement.setAttribute("data-theme", STATE.theme);
+guardarEstado();
+};
+document.getElementById("masLetra").onclick = function() {
+if (STATE.fs < 32) {
+STATE.fs += 2;
+document.documentElement.style.setProperty("--fs", STATE.fs + "px");
+guardarEstado();
+}
+};
+document.getElementById("menosLetra").onclick = function() {
+if (STATE.fs > 14) {
+STATE.fs -= 2;
+document.documentElement.style.setProperty("--fs", STATE.fs + "px");
+guardarEstado();
+}
+};
+var chkCortas = document.getElementById("soloCortas");
+chkCortas.checked = STATE.cortas;
+chkCortas.onchange = function() {
+STATE.cortas = this.checked;
+guardarEstado();
+render();
+document.getElementById("pager").children[STATE.activeIdx].scrollIntoView();
+};
+document.getElementById("callarBtn").onclick = function() {
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+}
+};
+document.getElementById("emergencia").onclick = function() {
+var msg = "¡AUXILIO! Soy una persona muda y necesito ayuda urgente.";
+decir(msg, false);
+var extra = STATE.ficha.contacto ? "\nContacto: " + STATE.ficha.contacto : "";
+abrirGigante(msg + extra);
+};
+document.documentElement.setAttribute("data-theme", STATE.theme);
+document.documentElement.style.setProperty("--fs", STATE.fs + "px");
+actualizarBotonVelocidad();
+render();
+
 
